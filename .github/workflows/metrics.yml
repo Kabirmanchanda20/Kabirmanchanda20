@@ -1,0 +1,40 @@
+name: Refresh Telemetry SVGs
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render-metrics.mjs'
+      - '.github/workflows/metrics.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch GitHub telemetry & render SVGs
+        env:
+          METRICS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          METRICS_USER: ${{ github.repository_owner }}
+        run: node scripts/render-metrics.mjs
+
+      - name: Commit updated telemetry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics-state.json assets/metrics-dark.svg assets/metrics-light.svg
+          git diff --cached --quiet || git commit -m "chore(metrics): refresh live engineering telemetry"
+          git push

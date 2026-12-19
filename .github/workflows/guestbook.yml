@@ -1,0 +1,77 @@
+name: Visitor Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: guestbook
+  cancel-in-progress: false
+
+jobs:
+  sign-guestbook:
+    if: startsWith(github.event.issue.title, '[SIGN] ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Sanitize entry & regenerate guestbook SVGs
+        id: sign
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          SIGN_USER: ${{ github.event.issue.user.login }}
+        run: |
+          TAG="${ISSUE_TITLE#\[SIGN\] }"
+          TAG="$(echo "$TAG" | tr '[:lower:]' '[:upper:]' | xargs)"
+          case "$TAG" in
+            HI|TIP|KUDOS|IDEA)
+              echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+              SIGN_TAG="$TAG" SIGN_USER="$SIGN_USER" SIGN_MESSAGE="$ISSUE_BODY" node scripts/render-guestbook.mjs
+              ;;
+            *)
+              echo "Unsupported guestbook tag: $TAG"
+              exit 1
+              ;;
+          esac
+
+      - name: Commit updated guestbook
+        env:
+          SIGN_TAG: ${{ steps.sign.outputs.tag }}
+          SIGN_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guestbook.json assets/guestbook-dark.svg assets/guestbook-light.svg
+          git diff --cached --quiet || git commit -m "chore(guestbook): add [${SIGN_TAG}] note by @${SIGN_USER}"
+          git push
+
+      - name: Thank visitor & close issue
+        uses: actions/github-script@v7
+        env:
+          SIGN_TAG: ${{ steps.sign.outputs.tag }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Thanks for signing the guestbook, @${context.payload.issue.user.login}! Your **\`${process.env.SIGN_TAG}\`** card is now live on my profile.`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });

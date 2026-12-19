@@ -1,0 +1,12 @@
+{
+  "title": "Pick my next weekend experiment",
+  "updatedAt": "2026-12-19",
+  "lastVoter": null,
+  "lastChoice": null,
+  "options": [
+    { "id": "cli", "label": "Zero-Dep Developer CLI Tool", "votes": 1, "color": "#10B981" },
+    { "id": "realtime", "label": "Real-Time Collaborative Web App", "votes": 1, "color": "#14B8A6" },
+    { "id": "design-sys", "label": "Minimal Open-Source UI Kit", "votes": 1, "color": "#38BDF8" },
+    { "id": "ai-agent", "label": "Practical Local AI Workflow", "votes": 1, "color": "#818CF8" }
+  ]
+}

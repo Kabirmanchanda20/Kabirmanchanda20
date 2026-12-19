@@ -1,0 +1,76 @@
+name: Interactive Signal Board
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: signal-board
+  cancel-in-progress: false
+
+jobs:
+  tally-vote:
+    if: startsWith(github.event.issue.title, '[VOTE] ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate vote & regenerate SVGs
+        id: vote
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          VOTE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          OPTION_ID="${ISSUE_TITLE#\[VOTE\] }"
+          OPTION_ID="$(echo "$OPTION_ID" | tr '[:upper:]' '[:lower:]' | xargs)"
+          case "$OPTION_ID" in
+            cli|realtime|design-sys|ai-agent)
+              echo "option=$OPTION_ID" >> "$GITHUB_OUTPUT"
+              VOTE_OPTION_ID="$OPTION_ID" VOTE_USER="$VOTE_USER" node scripts/render-board.mjs
+              ;;
+            *)
+              echo "Unsupported option: $OPTION_ID"
+              exit 1
+              ;;
+          esac
+
+      - name: Commit updated board
+        env:
+          VOTE_OPTION: ${{ steps.vote.outputs.option }}
+          VOTE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add board-state.json assets/board-dark.svg assets/board-light.svg
+          git diff --cached --quiet || git commit -m "chore(board): record vote (${VOTE_OPTION}) by @${VOTE_USER}"
+          git push
+
+      - name: Thank visitor & close issue
+        uses: actions/github-script@v7
+        env:
+          VOTE_OPTION: ${{ steps.vote.outputs.option }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Thanks @${context.payload.issue.user.login}! Your vote for **\`${process.env.VOTE_OPTION}\`** has been tallied and both light/dark SVGs on my profile are now updated.`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });

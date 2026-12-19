@@ -1,0 +1,13 @@
+{
+  "title": "Visitor Guestbook",
+  "updatedAt": "2026-12-19",
+  "entries": [
+    {
+      "user": "kabirmanchanda20",
+      "tag": "HOST",
+      "color": "#10B981",
+      "message": "Welcome! Click a tag below to sign this wall via GitHub Actions.",
+      "date": "2026-12-19"
+    }
+  ]
+}
