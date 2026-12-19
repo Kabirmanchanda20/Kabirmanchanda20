@@ -17,21 +17,24 @@
     <pattern id="grid-l" width="36" height="36" patternUnits="userSpaceOnUse">
       <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#CBD5E1" stroke-width="0.7" opacity="0.5"/>
     </pattern>
+    <clipPath id="avatar-clip-l">
+      <circle cx="945" cy="170" r="75"/>
+    </clipPath>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       @keyframes dash { to { stroke-dashoffset: -36; } }
       @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-      @keyframes curlBob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(0.6deg); } }
-      @keyframes blink { 0%, 46%, 50%, 96%, 100% { transform: scaleY(1); } 48%, 98% { transform: scaleY(0.12); } }
+      @keyframes curlBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+      @keyframes blink { 0%, 46%, 50%, 96%, 100% { opacity: 1; } 48%, 98% { opacity: 0.1; } }
       .pulse { animation: pulse 2.4s ease-in-out infinite; }
       .flow { stroke-dasharray: 6 6; animation: dash 2.6s linear infinite; }
       .float-1 { animation: float 4.8s ease-in-out infinite; }
       .float-2 { animation: float 5.4s ease-in-out 0.6s infinite; }
       .float-3 { animation: float 6.0s ease-in-out 1.2s infinite; }
-      .curls { transform-origin: 945px 150px; animation: curlBob 3.8s ease-in-out infinite; }
-      .eyes { transform-origin: 945px 158px; animation: blink 5.2s ease-in-out infinite; }
+      .curls { animation: curlBob 3.8s ease-in-out infinite; }
+      .eyes { animation: blink 5.2s ease-in-out infinite; }
     </style>
   </defs>
 
@@ -68,84 +71,110 @@
     <circle cx="945" cy="170" r="102" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6"/>
     <circle cx="945" cy="170" r="138" fill="none" stroke="#CBD5E1" stroke-width="0.9" opacity="0.65"/>
 
-    <g class="float-1" transform="translate(744, 52)">
-      <rect width="128" height="34" rx="17" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="64" y="21" text-anchor="middle" class="mono" font-size="11" fill="#065F46">git push -f?</text>
+    <path d="M 860 80 L 892 114" stroke="#059669" stroke-opacity="0.5" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 1034 90 L 1002 120" stroke="#0D9488" stroke-opacity="0.5" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 862 256 L 894 224" stroke="#0284C7" stroke-opacity="0.5" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 1034 256 L 1000 222" stroke="#6366F1" stroke-opacity="0.5" stroke-width="1.3" fill="none" class="flow"/>
+
+    <g transform="translate(744, 52)">
+      <g class="float-1">
+        <rect width="128" height="34" rx="17" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.5" stroke-width="1.2"/>
+        <text x="64" y="21" text-anchor="middle" class="mono" font-size="11" fill="#065F46">git push -f?</text>
+      </g>
     </g>
-    <g class="float-2" transform="translate(1038, 68)">
-      <rect width="118" height="34" rx="17" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="59" y="21" text-anchor="middle" class="mono" font-size="11" fill="#115E59">coffee++</text>
+    <g transform="translate(1030, 62)">
+      <g class="float-2">
+        <rect width="116" height="34" rx="17" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.5" stroke-width="1.2"/>
+        <text x="58" y="21" text-anchor="middle" class="mono" font-size="11" fill="#115E59">coffee++</text>
+      </g>
     </g>
-    <g class="float-3" transform="translate(734, 244)">
-      <rect width="136" height="34" rx="17" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="68" y="21" text-anchor="middle" class="mono" font-size="11" fill="#075985">works locally</text>
+    <g transform="translate(734, 246)">
+      <g class="float-3">
+        <rect width="136" height="34" rx="17" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.5" stroke-width="1.2"/>
+        <text x="68" y="21" text-anchor="middle" class="mono" font-size="11" fill="#075985">works locally</text>
+      </g>
     </g>
-    <g class="float-1" transform="translate(1032, 248)">
-      <rect width="122" height="34" rx="17" fill="#FFFFFF" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="61" y="21" text-anchor="middle" class="mono" font-size="11" fill="#3730A3">{ } &amp; curls</text>
-    </g>
-
-    <path d="M 872 69 Q 890 102 904 118" stroke="#059669" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
-    <path d="M 1038 85 Q 1015 104 996 122" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
-    <path d="M 870 261 Q 895 245 908 228" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
-    <path d="M 1032 265 Q 1005 246 986 228" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
-
-    <circle cx="945" cy="170" r="76" fill="#F0FDFA" stroke="url(#accent-l)" stroke-width="2.4"/>
-
-    <path d="M 885 224 C 892 198, 916 194, 945 194 C 974 194, 998 198, 1005 224 A 76 76 0 0 1 885 224 Z" fill="#0F766E"/>
-    <path d="M 926 196 L 945 215 L 964 196" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/>
-    <line x1="937" y1="205" x2="935" y2="232" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="953" y1="205" x2="955" y2="232" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
-
-    <rect x="935" y="180" width="20" height="22" rx="8" fill="#E0A37A"/>
-
-    <path d="M 902 162 C 902 122, 988 122, 988 162" fill="none" stroke="#0D9488" stroke-width="5.5" stroke-linecap="round"/>
-    <rect x="893" y="148" width="12" height="28" rx="6" fill="#0F172A" stroke="#059669" stroke-width="2"/>
-    <rect x="985" y="148" width="12" height="28" rx="6" fill="#0F172A" stroke="#059669" stroke-width="2"/>
-
-    <ellipse cx="945" cy="158" rx="34" ry="37" fill="#EDB48B"/>
-    <ellipse cx="924" cy="168" rx="6" ry="3.2" fill="#E07A5F" opacity="0.32"/>
-    <ellipse cx="966" cy="168" rx="6" ry="3.2" fill="#E07A5F" opacity="0.32"/>
-
-    <g class="curls" fill="#1E1B2E">
-      <circle cx="914" cy="128" r="14"/>
-      <circle cx="928" cy="116" r="15"/>
-      <circle cx="945" cy="112" r="16"/>
-      <circle cx="962" cy="116" r="15"/>
-      <circle cx="976" cy="128" r="14"/>
-      <circle cx="909" cy="142" r="11"/>
-      <circle cx="981" cy="142" r="11"/>
-      <circle cx="922" cy="130" r="10"/>
-      <circle cx="937" cy="124" r="11"/>
-      <circle cx="953" cy="124" r="11"/>
-      <circle cx="968" cy="130" r="10"/>
-      <path d="M 936 101 C 940 94, 949 95, 949 102 C 949 107, 942 108, 941 104" fill="none" stroke="#1E1B2E" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 956 104 C 962 98, 969 101, 967 107" fill="none" stroke="#1E1B2E" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M 922 106 C 918 99, 912 102, 915 109" fill="none" stroke="#1E1B2E" stroke-width="3.4" stroke-linecap="round"/>
+    <g transform="translate(1026, 246)">
+      <g class="float-1">
+        <rect width="124" height="34" rx="17" fill="#FFFFFF" stroke="#6366F1" stroke-opacity="0.5" stroke-width="1.2"/>
+        <text x="62" y="21" text-anchor="middle" class="mono" font-size="11" fill="#3730A3">{ } &amp; curls</text>
+      </g>
     </g>
 
-    <g class="eyes">
-      <circle cx="932" cy="157" r="3.4" fill="#0F172A"/>
-      <circle cx="958" cy="157" r="3.4" fill="#0F172A"/>
-      <circle cx="933.2" cy="155.8" r="1.1" fill="#FFFFFF"/>
-      <circle cx="959.2" cy="155.8" r="1.1" fill="#FFFFFF"/>
+    <circle cx="945" cy="170" r="76" fill="#ECFEFF"/>
+
+    <g clip-path="url(#avatar-clip-l)">
+      <path d="M 862 248 L 876 212 Q 886 196 914 192 L 976 192 Q 1004 196 1014 212 L 1028 248 Z" fill="#0F766E"/>
+      <path d="M 922 192 L 945 224 L 968 192 Z" fill="#FFFFFF"/>
+      <path d="M 918 192 L 945 220 L 972 192" fill="none" stroke="#0D9488" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="934" y1="208" x2="932" y2="236" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="956" y1="208" x2="958" y2="236" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
+
+      <rect x="930" y="178" width="30" height="24" rx="6" fill="#D99B70"/>
+      <path d="M 930 183 Q 945 193 960 183 L 960 190 Q 945 199 930 190 Z" fill="#B87A52" opacity="0.55"/>
+
+      <ellipse cx="908" cy="158" rx="6" ry="9" fill="#D99B70"/>
+      <ellipse cx="982" cy="158" rx="6" ry="9" fill="#D99B70"/>
+
+      <path d="M 902 152 C 902 110, 988 110, 988 152" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 902 152 C 902 110, 988 110, 988 152" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="893" y="146" width="13" height="28" rx="5" fill="#0F172A" stroke="#059669" stroke-width="2"/>
+      <rect x="984" y="146" width="13" height="28" rx="5" fill="#0F172A" stroke="#059669" stroke-width="2"/>
+
+      <path d="M 910 156 L 910 134 L 918 134 L 918 154 Z" fill="#27273A" opacity="0.9"/>
+      <path d="M 972 154 L 972 134 L 980 134 L 980 156 Z" fill="#27273A" opacity="0.9"/>
+
+      <path d="M 912 140 C 912 122, 978 122, 978 140 L 977 162 Q 974 179 957 187 Q 945 191 933 187 Q 916 179 913 162 Z" fill="#E3A77C"/>
+
+      <path d="M 916 168 Q 920 180 934 186 Q 945 190 956 186 Q 970 180 974 168 Q 968 182 955 187 Q 945 190 935 187 Q 922 182 916 168 Z" fill="#1E1B2E" opacity="0.22"/>
+      <path d="M 920 171 Q 945 189 970 171 Q 968 182 956 187 Q 945 190 934 187 Q 922 182 920 171 Z" fill="#1E1B2E" opacity="0.1"/>
+
+      <g class="curls" fill="#181826">
+        <circle cx="918" cy="126" r="11"/>
+        <circle cx="930" cy="117" r="13"/>
+        <circle cx="945" cy="114" r="14"/>
+        <circle cx="960" cy="117" r="13"/>
+        <circle cx="972" cy="126" r="11"/>
+        <circle cx="924" cy="128" r="10"/>
+        <circle cx="938" cy="123" r="11"/>
+        <circle cx="953" cy="123" r="11"/>
+        <circle cx="966" cy="128" r="10"/>
+        <circle cx="932" cy="133" r="7"/>
+        <circle cx="946" cy="131" r="7.5"/>
+        <circle cx="959" cy="133" r="6.5"/>
+        <path d="M 936 102 C 940 96, 947 97, 947 103" fill="none" stroke="#181826" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 954 104 C 959 99, 965 102, 963 108" fill="none" stroke="#181826" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 922 108 C 918 103, 914 106, 917 112" fill="none" stroke="#181826" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+
+      <path d="M 922 146 Q 931 143 939 146" fill="none" stroke="#181826" stroke-width="3.1" stroke-linecap="round"/>
+      <path d="M 951 146 Q 959 141 968 145" fill="none" stroke="#181826" stroke-width="3.1" stroke-linecap="round"/>
+
+      <g class="eyes" fill="#0F172A">
+        <ellipse cx="931" cy="156" rx="2.9" ry="3.2"/>
+        <ellipse cx="959" cy="156" rx="2.9" ry="3.2"/>
+        <circle cx="932" cy="154.8" r="1" fill="#FFFFFF"/>
+        <circle cx="960" cy="154.8" r="1" fill="#FFFFFF"/>
+      </g>
+
+      <g fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round">
+        <rect x="919" y="149" width="22" height="15" rx="3.5"/>
+        <rect x="949" y="149" width="22" height="15" rx="3.5"/>
+        <line x1="941" y1="154" x2="949" y2="154"/>
+        <line x1="919" y1="153" x2="911" y2="152"/>
+        <line x1="971" y1="153" x2="979" y2="152"/>
+      </g>
+      <line x1="923" y1="152" x2="928" y2="152" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+      <line x1="953" y1="152" x2="958" y2="152" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+
+      <path d="M 945 157 L 943 166 L 947 167" fill="none" stroke="#B87A52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <path d="M 934 174 Q 946 179 958 172" fill="none" stroke="#6B3418" stroke-width="2.3" stroke-linecap="round"/>
+
+      <rect x="916" y="224" width="58" height="24" rx="4" fill="#0F172A" stroke="#0284C7" stroke-opacity="0.7" stroke-width="1.3"/>
+      <circle cx="945" cy="236" r="3" fill="#10B981" class="pulse"/>
     </g>
 
-    <g fill="none" stroke="#0F172A" stroke-width="2.1">
-      <circle cx="932" cy="157" r="10.5"/>
-      <circle cx="958" cy="157" r="10.5"/>
-      <line x1="942.5" y1="157" x2="947.5" y2="157"/>
-      <line x1="921.5" y1="155" x2="912" y2="153"/>
-      <line x1="968.5" y1="155" x2="978" y2="153"/>
-    </g>
-    <line x1="926" y1="152" x2="930" y2="150" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
-    <line x1="952" y1="152" x2="956" y2="150" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
-
-    <path d="M 933 175 Q 945 184 957 174" fill="none" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/>
-
-    <g transform="translate(918, 224)">
-      <rect x="0" y="0" width="54" height="22" rx="4" fill="#0F172A" stroke="#0284C7" stroke-opacity="0.7" stroke-width="1.2"/>
-      <circle cx="27" cy="11" r="3" fill="#10B981" class="pulse"/>
-    </g>
+    <circle cx="945" cy="170" r="76" fill="none" stroke="url(#accent-l)" stroke-width="2.6"/>
   </g>
 </svg>
