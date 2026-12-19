@@ -1,17 +1,19 @@
-<!-- Light/Dark Adaptive Architectural Hero -->
+<!-- Light/Dark Adaptive Curly-Hair Tech Mascot Hero -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Kabir Manchanda — Software Engineer & Product-Minded Builder" src="./assets/hero-dark.svg" width="100%" />
+    <img alt="Kabir Manchanda — Software Engineer, Curly-Haired Optimist & Part-Time Comedian" src="./assets/hero-dark.svg" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <a href="mailto:kabirmanchanda20@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
+  <a href="#live-dev-mood-arcade"><strong>Mood Arcade</strong></a> &nbsp;·&nbsp;
+  <a href="#debug-kabirs-brain"><strong>Mini-Quiz</strong></a> &nbsp;·&nbsp;
   <a href="#telemetry"><strong>Telemetry</strong></a> &nbsp;·&nbsp;
-  <a href="#signal-board"><strong>Vote Next Build</strong></a> &nbsp;·&nbsp;
-  <a href="#guestbook"><strong>Sign Guestbook</strong></a> &nbsp;·&nbsp;
+  <a href="#signal-board"><strong>Vote</strong></a> &nbsp;·&nbsp;
+  <a href="#guestbook"><strong>Guestbook</strong></a> &nbsp;·&nbsp;
   <a href="#terminal"><strong>Terminal</strong></a>
 </p>
 
@@ -19,13 +21,13 @@
   <img src="./assets/divider.svg" width="100%" alt="" />
 </p>
 
-### Approach
+### Hey, I'm Kabir
 
-I like building software that feels **simple on the surface and rock-solid underneath** — clean interfaces backed by predictable state, fast APIs, and thoughtful automation.
+Curly-haired tech guy who builds software that feels **calm on the surface and stubbornly reliable underneath** — usually while joking through the debugging spiral and promising *this* is the last `console.log`.
 
-- **Systems over hype** — clarity, edge-case handling, and maintainability come before trendy abstractions.
-- **Design as engineering** — hierarchy, spacing, latency, and empty states are product features, not polish.
-- **Built to last** — every dynamic graphic and interactive widget on this page runs purely on GitHub Actions, zero-dependency Node.js 24, and committed SVGs. Zero external servers to sleep or break.
+- **My curls & my codebase have one rule:** structured chaos works best when you don't force it straight.
+- **Engineering philosophy:** ship clean abstractions, handle edge cases, and never pretend a workaround wasn't intentional.
+- **Everything interactive below is real & GitHub-native:** zero external servers, zero badge soup, 100% Issues + Actions + committed SVGs.
 
 ### Toolkit
 
@@ -34,19 +36,59 @@ languages     TypeScript · JavaScript · SQL · Python
 backend       Node.js · REST APIs · Real-Time Sockets · Auth & Validation
 frontend      React · Next.js · Responsive UI · Accessibility · Design Systems
 data & ops    PostgreSQL · MongoDB · Docker · GitHub Actions · Testing & CI
+hair stack    Leave-in conditioner · Diffuser · Prayers against humidity
 ```
 
-### Currently
+---
 
-- Building end-to-end web products with a focus on reliability and clean UX.
-- Exploring practical AI workflows, developer tooling, and lightweight automation.
-- Open to interesting collaborations, technical discussions, and high-impact builds.
+### Live Dev Mood Arcade
+
+You control my current vibe. Click any button below to open a pre-filled Issue and hit **Create** — a GitHub Action updates the counter, shifts the **Chaos Meter**, swaps the status quote, and credits your `@handle` right on this card.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/mood-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/mood-light.svg" />
+    <img alt="Live Dev Mood Arcade & Chaos Meter" src="./assets/mood-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+coffee&body=Click+Create+to+send+emergency+caffeine."><strong>☕ Feed Coffee</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+curls&body=Click+Create+to+detangle+Kabir%27s+curls."><strong>🌀 Detangle Curls</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+dns&body=Click+Create+to+officially+blame+DNS."><strong>🐛 Blame DNS</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+friday&body=Click+Create+to+push+to+prod+on+a+Friday.+No+regrets."><strong>🚀 Ship on Friday</strong></a>
+</p>
+
+---
+
+### Debug Kabir's Brain
+
+Instant click-to-reveal mini-quiz — no Issue needed. How well do you know how this brain operates?
+
+<details>
+  <summary><strong>1.</strong> It works on my machine, crashes in prod. What's my first move?</summary>
+  <blockquote>Blame DNS. Then check <code>.env</code>. Then quietly realize I forgot to restart the server. Then blame DNS again.</blockquote>
+</details>
+
+<details>
+  <summary><strong>2.</strong> What's harder to untangle: a 200-char legacy regex or curly hair after rain?</summary>
+  <blockquote>Trick question. Both require patience, moisture, and swearing you'll "refactor it properly next time."</blockquote>
+</details>
+
+<details>
+  <summary><strong>3.</strong> Pick the scarier button: <code>Deploy Friday 4:59 PM</code> or <code>git push --force origin main</code>?</summary>
+  <blockquote>Yes. Wait — why are you even hovering over either one? Step away from the keyboard and drink some water.</blockquote>
+</details>
 
 ---
 
 ### Telemetry
 
-Self-hosted GitHub activity snapshot refreshed daily via GraphQL + GitHub Actions (no flaky third-party card servers).
+Self-hosted GitHub stats refreshed daily via GraphQL + GitHub Actions (no flaky third-party stat cards).
 
 <p align="center">
   <picture>
@@ -68,7 +110,7 @@ Self-hosted GitHub activity snapshot refreshed daily via GraphQL + GitHub Action
 
 ### Signal Board
 
-Click any option below to open a pre-filled Issue — just hit **Create**. A GitHub Action validates your choice, updates `board-state.json`, regenerates both dark & light SVGs, and credits your handle right on this chart.
+Vote on what I should build next — click an option, hit **Create**, and watch the chart update.
 
 <p align="center">
   <picture>
@@ -92,7 +134,7 @@ Click any option below to open a pre-filled Issue — just hit **Create**. A Git
 
 ### Guestbook
 
-Leave a short note, tip, or idea on the wall — pick a tag below, write up to 72 characters in the Issue body, and hit **Create**. Inputs are sanitized, XML-escaped, and rendered straight into both dark & light SVGs.
+Leave a note, a dev tip, your worst prod bug story, or unsolicited curl-care advice (max 72 chars). Inputs are sanitized, XML-escaped, and rendered straight into both dark & light SVGs.
 
 <p align="center">
   <picture>
@@ -103,13 +145,13 @@ Leave a short note, tip, or idea on the wall — pick a tag below, write up to 7
 </p>
 
 <p align="center">
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+HI&body=Hey+Kabir%21+Cool+profile."><strong>👋 Say Hi</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+HI&body=Hey+Kabir%21+Cool+curls+and+cooler+profile."><strong>👋 Say Hi</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+TIP&body=Replace+this+with+your+favorite+dev+tip."><strong>💡 Drop a Tip</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+TIP&body=Replace+this+with+your+best+dev+or+curl+tip."><strong>💡 Drop a Tip</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+KUDOS&body=Replace+this+with+a+quick+note."><strong>✨ Leave Kudos</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+IDEA&body=Replace+this+with+an+idea+worth+building."><strong>🧪 Pitch an Idea</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+IDEA&body=Replace+this+with+a+wild+idea+worth+building."><strong>🧪 Pitch an Idea</strong></a>
 </p>
 
 ---
@@ -117,25 +159,38 @@ Leave a short note, tip, or idea on the wall — pick a tag below, write up to 7
 ### Terminal
 
 <details>
-  <summary><code>$ whoami --verbose</code> <sub>(click to expand)</sub></summary>
+  <summary><code>$ man kabir</code> <sub>(click for the unofficial docs)</sub></summary>
   <br />
 
 ```text
-kabir@github:~$ whoami --verbose
-name        Kabir Manchanda
-role        Software Engineer & Product-Minded Builder
-strengths   End-to-end execution, system clarity, calm UI under complexity
-defaults    Strict types · Small commits · Readable code · Fast feedback loops
+KABIR(1)                     User Commands                     KABIR(1)
 
-kabir@github:~$ cat architecture-of-this-readme.txt
-├── assets/hero-{dark,light}.svg       Custom CSS-animated architectural banner
-├── assets/metrics-{dark,light}.svg    Daily GraphQL telemetry via GitHub Actions
-├── assets/board-{dark,light}.svg      Issue-driven community poll (zero backend)
-├── assets/guestbook-{dark,light}.svg  Sanitized 2×3 visitor wall (auto-closed)
-└── branch:output                      Daily contribution snake (keeps main clean)
+NAME
+    kabir — curly-haired software engineer, debugger, joke dealer
 
-kabir@github:~$ echo "Thanks for stopping by."
-Thanks for stopping by.
+SYNOPSIS
+    kabir [--coffee] [--no-humidity] [--ship-clean] [--blame-dns]
+
+DESCRIPTION
+    Turns caffeine and questionable jokes into clean TypeScript, fast
+    interfaces, and reliable backend systems. Known to talk to ducks,
+    lint furiously, and guard the merge button on Fridays.
+
+ARCHITECTURE OF THIS README
+    ├── assets/hero-{dark,light}.svg       Bouncing curls + blinking mascot
+    ├── assets/mood-{dark,light}.svg       Live Mood Arcade & Chaos Meter
+    ├── assets/metrics-{dark,light}.svg    Daily GraphQL telemetry
+    ├── assets/board-{dark,light}.svg      Issue-driven community poll
+    ├── assets/guestbook-{dark,light}.svg  Sanitized 2x3 visitor wall
+    └── branch:output                      Daily snake (keeps main clean)
+
+EXIT STATUS
+    0   Shipped cleanly
+    1   Missing semicolon (it was definitely DNS)
+    42  Humidity exceeded maximum curl tolerance
+
+AUTHOR
+    Written with clean commits and zero flat irons.
 ```
 
 </details>
@@ -145,5 +200,5 @@ Thanks for stopping by.
 </p>
 
 <p align="center">
-  <sub>Light &amp; dark adaptive · self-hosted SVGs · zero external trackers · zero badge bloat</sub>
+  <sub>Light &amp; dark adaptive · self-hosted SVGs · zero external trackers · 100% curly-approved</sub>
 </p>

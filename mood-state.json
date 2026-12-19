@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2026-12-19",
+  "lastAction": null,
+  "lastUser": null,
+  "statusQuote": "Calmly shipping code while pretending my curls have a merge strategy.",
+  "actions": {
+    "coffee": { "label": "Coffee Fed", "icon": "COFFEE", "count": 4, "color": "#10B981", "quote": "caffeine++ · typing speed just passed CI timeout limits." },
+    "curls": { "label": "Curls Detangled", "icon": "CURLS", "count": 2, "color": "#14B8A6", "quote": "npm audit found 428 curly tangles (0 critical, all fabulous)." },
+    "dns": { "label": "DNS Blamed", "icon": "DNS", "count": 5, "color": "#38BDF8", "quote": "Confirmed: it's always DNS. Even when it's a missing semicolon." },
+    "friday": { "label": "Friday Deploys", "icon": "PROD", "count": 1, "color": "#F59E0B", "quote": "Bold move. Watching logs with one eye and praying with the other." }
+  }
+}

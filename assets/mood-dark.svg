@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" role="img" aria-label="Kabir's Live Dev Mood Arcade">
+  <defs>
+    <linearGradient id="chaos-grad-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1000" height="310" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="40" y="46" class="sans" font-size="21" font-weight="700" fill="#F8FAFC">Live Dev Mood Arcade</text>
+  <rect x="812" y="24" width="148" height="28" rx="14" fill="#0F2928"/>
+  <text x="886" y="42" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#99F6E4">12 TOTAL POKES</text>
+  
+  <g transform="translate(40, 78)">
+    <rect width="218" height="86" rx="12" fill="#0B1221" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="16" width="3.5" height="54" rx="1.75" fill="#10B981"/>
+    <text x="16" y="25" class="mono" font-size="10" font-weight="600" fill="#10B981" letter-spacing="0.8">COFFEE</text>
+    <text x="16" y="57" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">4</text>
+    <text x="16" y="75" class="mono" font-size="10" fill="#94A3B8">Coffee Fed</text>
+  </g>
+
+  <g transform="translate(274, 78)">
+    <rect width="218" height="86" rx="12" fill="#0B1221" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="16" width="3.5" height="54" rx="1.75" fill="#14B8A6"/>
+    <text x="16" y="25" class="mono" font-size="10" font-weight="600" fill="#14B8A6" letter-spacing="0.8">CURLS</text>
+    <text x="16" y="57" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">2</text>
+    <text x="16" y="75" class="mono" font-size="10" fill="#94A3B8">Curls Detangled</text>
+  </g>
+
+  <g transform="translate(508, 78)">
+    <rect width="218" height="86" rx="12" fill="#0B1221" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="16" width="3.5" height="54" rx="1.75" fill="#38BDF8"/>
+    <text x="16" y="25" class="mono" font-size="10" font-weight="600" fill="#38BDF8" letter-spacing="0.8">DNS</text>
+    <text x="16" y="57" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">5</text>
+    <text x="16" y="75" class="mono" font-size="10" fill="#94A3B8">DNS Blamed</text>
+  </g>
+
+  <g transform="translate(742, 78)">
+    <rect width="218" height="86" rx="12" fill="#0B1221" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="16" width="3.5" height="54" rx="1.75" fill="#F59E0B"/>
+    <text x="16" y="25" class="mono" font-size="10" font-weight="600" fill="#F59E0B" letter-spacing="0.8">PROD</text>
+    <text x="16" y="57" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">1</text>
+    <text x="16" y="75" class="mono" font-size="10" fill="#94A3B8">Friday Deploys</text>
+  </g>
+  <text x="40" y="192" class="mono" font-size="10.5" fill="#94A3B8" letter-spacing="0.7">CHAOS METER</text>
+  <text x="960" y="192" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#F59E0B">79% · PROD ON FIRE</text>
+  <rect x="40" y="202" width="920" height="12" rx="6" fill="#1E293B"/>
+  <rect x="40" y="202" width="727" height="12" rx="6" fill="url(#chaos-grad-dark)"/>
+  <rect x="40" y="230" width="920" height="40" rx="10" fill="#0B1528" stroke="#1E293B" stroke-width="1"/>
+  <text x="58" y="255" class="mono" font-size="12.5" fill="#CBD5E1">&gt; Calmly shipping code while pretending my curls have a merge strategy.</text>
+  <text x="40" y="294" class="mono" font-size="11" fill="#94A3B8">Pick a button below to poke Kabir via GitHub Actions</text>
+  <text x="960" y="294" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">updated 2026-12-19</text>
+</svg>

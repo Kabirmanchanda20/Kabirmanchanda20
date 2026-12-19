@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Kabir Manchanda — Full-Stack Systems &amp; Product Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Kabir Manchanda — Curly-Haired Tech Guy &amp; Builder">
   <defs>
     <linearGradient id="bg-l" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
@@ -10,8 +10,8 @@
       <stop offset="50%" stop-color="#0D9488"/>
       <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <radialGradient id="glow-l" cx="80%" cy="48%" r="38%">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.14"/>
+    <radialGradient id="glow-l" cx="79%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid-l" width="36" height="36" patternUnits="userSpaceOnUse">
@@ -23,75 +23,129 @@
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       @keyframes dash { to { stroke-dashoffset: -36; } }
       @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-      .pulse { animation: pulse 2.6s ease-in-out infinite; }
-      .flow { stroke-dasharray: 6 6; animation: dash 2.8s linear infinite; }
-      .float-1 { animation: float 5s ease-in-out infinite; }
-      .float-2 { animation: float 5.6s ease-in-out 0.6s infinite; }
-      .float-3 { animation: float 6.1s ease-in-out 1.2s infinite; }
+      @keyframes curlBob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(0.6deg); } }
+      @keyframes blink { 0%, 46%, 50%, 96%, 100% { transform: scaleY(1); } 48%, 98% { transform: scaleY(0.12); } }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      .flow { stroke-dasharray: 6 6; animation: dash 2.6s linear infinite; }
+      .float-1 { animation: float 4.8s ease-in-out infinite; }
+      .float-2 { animation: float 5.4s ease-in-out 0.6s infinite; }
+      .float-3 { animation: float 6.0s ease-in-out 1.2s infinite; }
+      .curls { transform-origin: 945px 150px; animation: curlBob 3.8s ease-in-out infinite; }
+      .eyes { transform-origin: 945px 158px; animation: blink 5.2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect width="1200" height="320" rx="18" fill="url(#bg-l)"/>
-  <rect width="1200" height="320" rx="18" fill="url(#grid-l)"/>
-  <rect width="1200" height="320" rx="18" fill="url(#glow-l)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.25" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect width="1200" height="340" rx="18" fill="url(#bg-l)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#grid-l)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#glow-l)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="17.25" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <g transform="translate(56, 62)">
-    <rect x="0" y="0" width="232" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-opacity="0.35" stroke-width="1"/>
-    <circle cx="15" cy="13" r="4" fill="#059669" class="pulse"/>
-    <text x="27" y="17" class="mono" font-size="11.5" fill="#065F46" letter-spacing="0.8">OPEN TO HIGH-IMPACT BUILDS</text>
+    <rect x="0" y="0" width="296" height="28" rx="14" fill="#ECFDF5" stroke="#059669" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#059669" class="pulse"/>
+    <text x="29" y="18" class="mono" font-size="11.2" fill="#065F46" letter-spacing="0.7">CURLY HAIR · CLEAN COMMITS · ZERO CHILL</text>
 
-    <text x="0" y="88" class="sans" font-size="48" font-weight="700" fill="#0F172A" letter-spacing="-1.2">Kabir Manchanda</text>
-    <rect x="0" y="106" width="136" height="3.5" rx="1.75" fill="url(#accent-l)"/>
+    <text x="0" y="92" class="sans" font-size="50" font-weight="700" fill="#0F172A" letter-spacing="-1.2">Kabir Manchanda</text>
+    <rect x="0" y="110" width="150" height="3.5" rx="1.75" fill="url(#accent-l)"/>
 
-    <text x="0" y="142" class="sans" font-size="20" font-weight="500" fill="#334155">
-      Software Engineer · Product-Minded Builder
+    <text x="0" y="148" class="sans" font-size="19.5" font-weight="500" fill="#334155">
+      Software Engineer · Curly-Haired Optimist · Part-Time Comedian
     </text>
-    <text x="0" y="174" class="mono" font-size="13" fill="#475569">
-      Turning messy real-world problems into fast, reliable, well-crafted software.
+    <text x="0" y="180" class="mono" font-size="13" fill="#475569">
+      Shipping code that works on my machine — and somehow in prod too.
     </text>
 
-    <g transform="translate(0, 212)" class="mono" font-size="12" fill="#64748B">
-      <text x="0" y="0">SYSTEMS</text>
-      <text x="68" y="0" fill="#CBD5E1">/</text>
-      <text x="86" y="0">INTERFACES</text>
-      <text x="176" y="0" fill="#CBD5E1">/</text>
-      <text x="194" y="0">RELIABILITY</text>
+    <g transform="translate(0, 224)" class="mono" font-size="11.8" fill="#64748B">
+      <text x="0" y="0">CURLS: <tspan fill="#059669">UNDEFINED</tspan></text>
+      <text x="134" y="0" fill="#CBD5E1">/</text>
+      <text x="150" y="0">BUGS: <tspan fill="#0284C7">"FEATURES"</tspan></text>
+      <text x="286" y="0" fill="#CBD5E1">/</text>
+      <text x="302" y="0">COFFEE: <tspan fill="#0D9488">YES</tspan></text>
     </g>
   </g>
 
-  <g transform="translate(740, 24)">
-    <path d="M 190 136 L 77 59" stroke="#059669" stroke-width="1.4" stroke-opacity="0.45" fill="none" class="flow"/>
-    <path d="M 190 136 L 319 89" stroke="#0D9488" stroke-width="1.4" stroke-opacity="0.45" fill="none" class="flow"/>
-    <path d="M 190 136 L 235 227" stroke="#0284C7" stroke-width="1.4" stroke-opacity="0.45" fill="none" class="flow"/>
-    <circle cx="190" cy="136" r="64" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 5"/>
-    <circle cx="190" cy="136" r="108" fill="none" stroke="#CBD5E1" stroke-width="0.9" opacity="0.65"/>
+  <g>
+    <circle cx="945" cy="170" r="102" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="945" cy="170" r="138" fill="none" stroke="#CBD5E1" stroke-width="0.9" opacity="0.65"/>
 
-    <g transform="translate(190, 136)">
-      <circle r="34" fill="#FFFFFF" stroke="url(#accent-l)" stroke-width="2"/>
-      <text y="-3" text-anchor="middle" class="mono" font-size="9.5" fill="#0D9488" letter-spacing="0.8">SHIP</text>
-      <text y="11" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F172A">CRAFT</text>
+    <g class="float-1" transform="translate(744, 52)">
+      <rect width="128" height="34" rx="17" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="64" y="21" text-anchor="middle" class="mono" font-size="11" fill="#065F46">git push -f?</text>
+    </g>
+    <g class="float-2" transform="translate(1038, 68)">
+      <rect width="118" height="34" rx="17" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="59" y="21" text-anchor="middle" class="mono" font-size="11" fill="#115E59">coffee++</text>
+    </g>
+    <g class="float-3" transform="translate(734, 244)">
+      <rect width="136" height="34" rx="17" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="68" y="21" text-anchor="middle" class="mono" font-size="11" fill="#075985">works locally</text>
+    </g>
+    <g class="float-1" transform="translate(1032, 248)">
+      <rect width="122" height="34" rx="17" fill="#FFFFFF" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="61" y="21" text-anchor="middle" class="mono" font-size="11" fill="#3730A3">{ } &amp; curls</text>
     </g>
 
-    <g class="float-1" transform="translate(0, 32)">
-      <rect width="154" height="54" rx="10" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1.2"/>
-      <circle cx="16" cy="20" r="3.5" fill="#059669"/>
-      <text x="28" y="24" class="sans" font-size="13.5" font-weight="600" fill="#0F172A">Systems</text>
-      <text x="16" y="42" class="mono" font-size="10" fill="#64748B">APIs · State · Reliability</text>
+    <path d="M 872 69 Q 890 102 904 118" stroke="#059669" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 1038 85 Q 1015 104 996 122" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 870 261 Q 895 245 908 228" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
+    <path d="M 1032 265 Q 1005 246 986 228" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.3" fill="none" class="flow"/>
+
+    <circle cx="945" cy="170" r="76" fill="#F0FDFA" stroke="url(#accent-l)" stroke-width="2.4"/>
+
+    <path d="M 885 224 C 892 198, 916 194, 945 194 C 974 194, 998 198, 1005 224 A 76 76 0 0 1 885 224 Z" fill="#0F766E"/>
+    <path d="M 926 196 L 945 215 L 964 196" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/>
+    <line x1="937" y1="205" x2="935" y2="232" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="953" y1="205" x2="955" y2="232" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/>
+
+    <rect x="935" y="180" width="20" height="22" rx="8" fill="#E0A37A"/>
+
+    <path d="M 902 162 C 902 122, 988 122, 988 162" fill="none" stroke="#0D9488" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="893" y="148" width="12" height="28" rx="6" fill="#0F172A" stroke="#059669" stroke-width="2"/>
+    <rect x="985" y="148" width="12" height="28" rx="6" fill="#0F172A" stroke="#059669" stroke-width="2"/>
+
+    <ellipse cx="945" cy="158" rx="34" ry="37" fill="#EDB48B"/>
+    <ellipse cx="924" cy="168" rx="6" ry="3.2" fill="#E07A5F" opacity="0.32"/>
+    <ellipse cx="966" cy="168" rx="6" ry="3.2" fill="#E07A5F" opacity="0.32"/>
+
+    <g class="curls" fill="#1E1B2E">
+      <circle cx="914" cy="128" r="14"/>
+      <circle cx="928" cy="116" r="15"/>
+      <circle cx="945" cy="112" r="16"/>
+      <circle cx="962" cy="116" r="15"/>
+      <circle cx="976" cy="128" r="14"/>
+      <circle cx="909" cy="142" r="11"/>
+      <circle cx="981" cy="142" r="11"/>
+      <circle cx="922" cy="130" r="10"/>
+      <circle cx="937" cy="124" r="11"/>
+      <circle cx="953" cy="124" r="11"/>
+      <circle cx="968" cy="130" r="10"/>
+      <path d="M 936 101 C 940 94, 949 95, 949 102 C 949 107, 942 108, 941 104" fill="none" stroke="#1E1B2E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 956 104 C 962 98, 969 101, 967 107" fill="none" stroke="#1E1B2E" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 922 106 C 918 99, 912 102, 915 109" fill="none" stroke="#1E1B2E" stroke-width="3.4" stroke-linecap="round"/>
     </g>
 
-    <g class="float-2" transform="translate(242, 62)">
-      <rect width="154" height="54" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
-      <circle cx="16" cy="20" r="3.5" fill="#0D9488"/>
-      <text x="28" y="24" class="sans" font-size="13.5" font-weight="600" fill="#0F172A">Product</text>
-      <text x="16" y="42" class="mono" font-size="10" fill="#64748B">UI · Clarity · Speed</text>
+    <g class="eyes">
+      <circle cx="932" cy="157" r="3.4" fill="#0F172A"/>
+      <circle cx="958" cy="157" r="3.4" fill="#0F172A"/>
+      <circle cx="933.2" cy="155.8" r="1.1" fill="#FFFFFF"/>
+      <circle cx="959.2" cy="155.8" r="1.1" fill="#FFFFFF"/>
     </g>
 
-    <g class="float-3" transform="translate(152, 200)">
-      <rect width="166" height="54" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.2"/>
-      <circle cx="16" cy="20" r="3.5" fill="#0284C7"/>
-      <text x="28" y="24" class="sans" font-size="13.5" font-weight="600" fill="#0F172A">Real-Time</text>
-      <text x="16" y="42" class="mono" font-size="10" fill="#64748B">Sockets · AI · Automation</text>
+    <g fill="none" stroke="#0F172A" stroke-width="2.1">
+      <circle cx="932" cy="157" r="10.5"/>
+      <circle cx="958" cy="157" r="10.5"/>
+      <line x1="942.5" y1="157" x2="947.5" y2="157"/>
+      <line x1="921.5" y1="155" x2="912" y2="153"/>
+      <line x1="968.5" y1="155" x2="978" y2="153"/>
+    </g>
+    <line x1="926" y1="152" x2="930" y2="150" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+    <line x1="952" y1="152" x2="956" y2="150" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+
+    <path d="M 933 175 Q 945 184 957 174" fill="none" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/>
+
+    <g transform="translate(918, 224)">
+      <rect x="0" y="0" width="54" height="22" rx="4" fill="#0F172A" stroke="#0284C7" stroke-opacity="0.7" stroke-width="1.2"/>
+      <circle cx="27" cy="11" r="3" fill="#10B981" class="pulse"/>
     </g>
   </g>
 </svg>
