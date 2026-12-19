@@ -1,11 +1,18 @@
-<!-- Light/Dark Adaptive Curly-Hair Tech Mascot Hero -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Kabir Manchanda — Software Engineer, Curly-Haired Optimist & Part-Time Comedian" src="./assets/hero-dark.svg" width="100%" />
-  </picture>
-</p>
+<!-- Light/Dark Adaptive Hero + Custom Editorial Portrait -->
+<table align="center" width="100%">
+  <tr>
+    <td width="72%" valign="middle" align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+        <img alt="Kabir Manchanda — Software Engineer, Curly-Haired Optimist & Part-Time Comedian" src="./assets/hero-dark.svg" width="100%" />
+      </picture>
+    </td>
+    <td width="28%" valign="middle" align="center">
+      <img alt="Kabir Manchanda custom avatar" src="./assets/avatar.png" width="210" />
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <a href="mailto:kabirmanchanda20@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
