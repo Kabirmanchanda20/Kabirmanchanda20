@@ -1,16 +1,32 @@
 {
   "username": "Kabirmanchanda20",
   "updatedAt": "2026-12-19",
-  "commitsThisYear": 0,
-  "prsOpened": 0,
+  "commitsThisYear": 35,
+  "prsOpened": 7,
   "issuesClosed": 0,
-  "activeDays": 0,
-  "currentStreak": 0,
+  "activeDays": 16,
+  "currentStreak": 1,
   "languages": [
-    { "name": "TypeScript", "pct": 58, "color": "#3178C6" },
-    { "name": "JavaScript", "pct": 18, "color": "#F59E0B" },
-    { "name": "CSS / UI", "pct": 14, "color": "#14B8A6" },
-    { "name": "SQL / Other", "pct": 10, "color": "#10B981" }
+    {
+      "name": "TypeScript",
+      "pct": 87,
+      "color": "#3178C6"
+    },
+    {
+      "name": "JavaScript",
+      "pct": 9,
+      "color": "#F59E0B"
+    },
+    {
+      "name": "PowerShell",
+      "pct": 3,
+      "color": "#14B8A6"
+    },
+    {
+      "name": "PLpgSQL",
+      "pct": 1,
+      "color": "#14B8A6"
+    }
   ],
-  "seeded": true
+  "seeded": false
 }
