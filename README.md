@@ -5,7 +5,7 @@
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
         <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-        <img alt="Kabir Manchanda — Software Engineer, Curly-Haired Optimist & Part-Time Comedian" src="./assets/hero-dark.svg" width="100%" />
+        <img alt="Kabir Manchanda — Software Engineer, Curly-Haired Optimist " src="./assets/hero-dark.svg" width="100%" />
       </picture>
     </td>
     <td width="28%" valign="middle" align="center">
