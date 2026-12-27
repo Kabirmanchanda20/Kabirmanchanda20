@@ -16,12 +16,12 @@
 
 <p align="center">
   <a href="mailto:kabirmanchanda20@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
+  <a href="#whos-visiting"><strong>Start Here</strong></a> &nbsp;·&nbsp;
   <a href="#featured-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
   <a href="#engineering-stack"><strong>Stack</strong></a> &nbsp;·&nbsp;
-  <a href="#architecture-notes"><strong>Architecture</strong></a> &nbsp;·&nbsp;
-  <a href="#interactive-demo"><strong>Interactive Demo</strong></a> &nbsp;·&nbsp;
-  <a href="#incident-triage"><strong>Incident Sim</strong></a> &nbsp;·&nbsp;
-  <a href="#terminal"><strong>Terminal</strong></a>
+  <a href="#look-under-the-hood"><strong>Under the Hood</strong></a> &nbsp;·&nbsp;
+  <a href="#pick-a-door"><strong>Pick a Door</strong></a> &nbsp;·&nbsp;
+  <a href="#interactive-demo"><strong>Interactive Demo</strong></a>
 </p>
 
 <p align="center">
@@ -30,11 +30,33 @@
 
 ### About
 
-Computer Science student at **TIET** focused on building reliable, well-tested full-stack systems and local-first developer tools. I care about clean API contracts, predictable state, strong automated test coverage, and software that feels effortless to use.
+Computer Science student at **TIET** focused on building reliable, well-tested full-stack systems and local-first developer tools. I care about clean API contracts, predictable state, automated test coverage, and software that feels effortless to use.
 
 - **Currently building:** [EnvGuard](https://github.com/Kabirmanchanda20/EnvGuard) — a local-first Chrome extension (MV3) that redacts secrets and PII before they leave the browser for AI chats.
 - **Core focus:** TypeScript end-to-end across React / Next.js frontends, Express / Node.js backends, real-time communication (Socket.IO, WebRTC), and PostgreSQL / MongoDB.
 - **Engineering standard:** explicit validation, CI-enforced tests, zero unnecessary external dependencies.
+
+---
+
+### Who's visiting?
+
+<details open>
+  <summary><strong>I'm a recruiter</strong></summary>
+  <br />
+  Start with the <a href="https://github.com/Kabirmanchanda20/EnvGuard/releases/latest"><strong>EnvGuard v1.2.0 release</strong></a> and the <a href="https://ucs503p-agri-connect-dusky.vercel.app/"><strong>AgriConnect live demo</strong></a>, then reach out via <a href="mailto:kabirmanchanda20@gmail.com"><strong>kabirmanchanda20@gmail.com</strong></a>.
+</details>
+
+<details open>
+  <summary><strong>I'm a developer</strong></summary>
+  <br />
+  Explore the <a href="https://github.com/Kabirmanchanda20/EnvGuard"><strong>local-first redaction engine</strong></a> or jump to <a href="#look-under-the-hood"><strong>Look under the hood</strong></a> for architecture diagrams across all four projects.
+</details>
+
+<details open>
+  <summary><strong>I'm just curious</strong></summary>
+  <br />
+  Open <a href="#pick-a-door"><strong>Pick a door</strong></a> below, or test the zero-backend <a href="#interactive-demo"><strong>GitHub-native Tic-Tac-Toe state machine</strong></a>.
+</details>
 
 ---
 
@@ -109,51 +131,169 @@ Every card links directly to its repository, source code, and test suite.
 
 ---
 
-### Architecture Notes
+### Look under the hood
 
-Expand any project for a quick engineering snapshot — design choices, constraints, and verification.
+Click any system to expand its architecture flow. Rendered natively with GitHub Mermaid (adapts automatically to light &amp; dark themes).
 
 <details>
-  <summary><strong>EnvGuard</strong> — Local-first secret &amp; PII redaction (Chrome MV3 · TypeScript)</summary>
+  <summary><strong>How EnvGuard redacts secrets before they leave the browser</strong></summary>
+  <br />
+
+```mermaid
+flowchart LR
+    Raw["Raw .env / Logs / SQL"] -->|"Local regex + custom rules"| Vault["EnvGuard Vault (chrome.storage.local)"]
+    Vault -->|"Safe tokens: OPENAI_KEY_1, DB_URL_1"| AI["ChatGPT / Claude / Gemini / GitHub"]
+    AI -->|"Reply with tokens intact"| Restore["1-Click Local Restore"]
+    Vault -.->|"Real values never leave laptop"| Restore
+    Restore --> Clean["Exact Original Values Restored"]
+```
+
+  <sub><strong>QA:</strong> 24/24 tests passing · 0 default network calls · 0 npm vulnerabilities · shipped as <code>v1.2.0</code> (Chrome MV3).</sub>
+</details>
+
+<details>
+  <summary><strong>How AgriConnect handles a farm-to-market request</strong></summary>
+  <br />
+
+```mermaid
+sequenceDiagram
+    actor User as Farmer / Buyer
+    participant Web as Next.js 16 (13 Locales)
+    participant API as Express 5 API (Render)
+    participant DB as Supabase Postgres 17 + Storage
+    participant AI as Gemini Advisory & Crop Check
+
+    User->>Web: Browse listings, voice call, or upload crop photo
+    Web->>API: Authenticated REST / WebRTC signaling
+    API->>DB: Query live mandi data & store listing media
+    API->>AI: Grounded Kisan advice & multimodal verification
+    AI-->>API: Cited response / verification signal
+    API-->>Web: Response + sub-2s WebRTC negotiation
+```
+
+  <sub><strong>QA:</strong> 421/421 tests passing · live frontend on Vercel &amp; containerized API on Render with <code>/health</code> and <code>/ready</code> probes.</sub>
+</details>
+
+<details>
+  <summary><strong>How CampusGigs manages campus trust &amp; gig lifecycle</strong></summary>
+  <br />
+
+```mermaid
+stateDiagram-v2
+    [*] --> BrowsePublic : Landing & Filters
+    BrowsePublic --> Authenticated : thapar.edu signup (JWT + httpOnly)
+    Authenticated --> Listed : Post Gig / Workshop / Mentorship
+    Listed --> Applied : Student applies
+    Applied --> Accepted : Creator accepts (credits escrowed)
+    Accepted --> Submitted : Work delivered
+    Submitted --> Completed : Verified & credits released
+    Accepted --> Cancelled : Refund / dispute guard
+    Completed --> [*]
+```
+
+  <sub><strong>QA:</strong> 79/79 Vitest tests passing · role-aware campus marketplace (UG / M.Tech / PhD / Faculty).</sub>
+</details>
+
+<details>
+  <summary><strong>How DonorFlow matches surplus inventory to urgent NGO needs</strong></summary>
+  <br />
+
+```mermaid
+sequenceDiagram
+    actor NGO as Verified NGO
+    participant API as Express 5 + Zod API
+    participant DB as MongoDB (2dsphere)
+    participant RT as Socket.IO
+
+    NGO->>API: Phone OTP auth + admin verification
+    NGO->>API: Publish surplus listing or urgent request
+    API->>DB: Geo-match ($geoNear within radius & category)
+    DB-->>API: Nearby candidate matches
+    API->>RT: Emit live match notification
+    RT-->>NGO: Mutual opt-in contact reveal & fulfillment tracking
+```
+
+  <sub><strong>Hardening:</strong> Helmet, rate limiting, Zod validation, Mongo sanitize, signed webhooks, Razorpay server verification &amp; GitHub Actions CI.</sub>
+</details>
+
+---
+
+### Pick a door
+
+<details>
+  <summary><strong>Engineering decisions &amp; incident triage</strong></summary>
+  <br />
+  <details>
+    <summary><strong>Scenario:</strong> Checkout API p99 latency just spiked 8× right after a deploy. What's your first action?</summary>
+    <br />
+    <details>
+      <summary><strong>Option A:</strong> Roll back the release immediately, then investigate offline</summary>
+      <blockquote>
+        <strong>Tradeoff — Fast Containment:</strong> Protects users quickest when the regression correlates with the deploy. Always verify schema migration compatibility first so rollback doesn't introduce new errors.
+      </blockquote>
+    </details>
+    <details>
+      <summary><strong>Option B:</strong> Inspect p99 traces, DB query plans, and error rates while keeping the build live</summary>
+      <blockquote>
+        <strong>Tradeoff — High Signal, Higher Risk:</strong> Effective when blast radius is small and live evidence matters (e.g., lock contention or unindexed queries). Pair with a strict 5–10 minute timebox.
+      </blockquote>
+    </details>
+    <details>
+      <summary><strong>Option C:</strong> Disable the changed code path behind a feature flag and shed non-critical load</summary>
+      <blockquote>
+        <strong>Tradeoff — Best of Both Worlds:</strong> Isolates the fault without reverting unrelated work. Requires investing in flags and graceful degradation <em>before</em> an incident occurs.
+      </blockquote>
+    </details>
+  </details>
+</details>
+
+<details>
+  <summary><strong>How this profile repo works (zero external servers)</strong></summary>
+  <br />
+
+```mermaid
+flowchart LR
+    Action["GitHub Actions (cron / issue)"] --> Script["Node 24 Renderers (scripts/render-*.mjs)"]
+    Script --> SVG["Dark & Light SVGs (assets/*.svg)"]
+    SVG --> Commit["Automated Commit on main"]
+    Commit --> Readme["GitHub Profile README.md"]
+```
+
+  <p><sub>Self-hosted SVG cards rendered in Node 24, committed directly to this repo, and adapted automatically via <code>&lt;picture&gt;</code> media queries. No external trackers or flaky third-party stat servers.</sub></p>
+</details>
+
+<details>
+  <summary><strong>What I'm exploring next</strong></summary>
+  <br />
   <ul>
-    <li><strong>Problem:</strong> Developers routinely paste API keys, connection strings, and client names into LLM tools.</li>
-    <li><strong>Approach:</strong> 100% client-side, reversible redaction engine supporting ChatGPT, Claude, Gemini, Perplexity, and GitHub with zero default network calls.</li>
-    <li><strong>Verification:</strong> Automated CI workflow, 24/24 tests passing, 0 known npm vulnerabilities, shipped as <code>v1.2.0</code>.</li>
+    <li><strong>Local-first security tooling:</strong> hardening deterministic secret/PII detection and browser-side redaction ergonomics in EnvGuard.</li>
+    <li><strong>Real-time reliability:</strong> resilient WebRTC signaling, Socket.IO reconnection patterns, and graceful degradation under slow networks.</li>
+    <li><strong>Database performance:</strong> PostgreSQL indexing strategies, connection pooling, and query-plan diagnostics under realistic load.</li>
+    <li><strong>Automated verification:</strong> fast CI feedback loops combining unit tests, contract validation, and static analysis.</li>
   </ul>
 </details>
 
 <details>
-  <summary><strong>AgriConnect</strong> — Real-time farm-to-market platform (Next.js 16 · Express 5 · Supabase)</summary>
-  <ul>
-    <li><strong>Problem:</strong> Farmers lack direct buyer access, live pricing context, and multilingual advisory tools.</li>
-    <li><strong>Approach:</strong> Full-stack marketplace with live mandi pricing, cited Gemini-backed advisory, WebRTC voice negotiation, crop photo verification, and 13 Indian locales.</li>
-    <li><strong>Verification:</strong> 421/421 automated tests passing with live deployments on Vercel and Render.</li>
-  </ul>
-</details>
+  <summary><strong>Open at your own risk</strong></summary>
+  <br />
 
-<details>
-  <summary><strong>CampusGigs</strong> — Public-first campus marketplace (React 19 · Express 5 · Supabase)</summary>
-  <ul>
-    <li><strong>Problem:</strong> Campus opportunities and workshops are fragmented across ad-hoc chats with no trust layer.</li>
-    <li><strong>Approach:</strong> Browse-first experience gated to <code>@thapar.edu</code> for posting, paired with soft credits, escrow-style flows, and reputation tracking.</li>
-    <li><strong>Verification:</strong> 79/79 Vitest tests passing with MVP-ready full-stack structure.</li>
-  </ul>
-</details>
+```text
+$ cat engineering-principles.md
 
-<details>
-  <summary><strong>DonorFlow</strong> — NGO resource-matching API (Node.js · TypeScript · MongoDB · Socket.IO)</summary>
-  <ul>
-    <li><strong>Problem:</strong> NGOs hold surplus supplies while nearby organizations face urgent shortages without real-time visibility.</li>
-    <li><strong>Approach:</strong> REST API with phone OTP onboarding, admin verification guardrails, geo/category matching, and live Socket.IO notifications.</li>
-    <li><strong>Verification:</strong> CI-verified Express 5 + Mongoose backend built for accountable coordination.</li>
-  </ul>
+1. Correctness and clarity first — clever abstractions come second.
+2. Tests and CI are part of shipping, not a follow-up task.
+3. Prefer local-first, privacy-respecting architectures when feasible.
+4. Design explicit failure modes and clear error messages early.
+5. Read the logs before blaming the network.
+```
+
 </details>
 
 ---
 
 ### Interactive Demo
 
-A zero-backend state machine running entirely on **GitHub Issues + GitHub Actions + committed SVGs**. Click any square below and submit the pre-filled Issue to play **X** against **Kabir Bot (O)** — the workflow validates your move, computes the bot's reply, prevents race conditions with concurrency locks, and updates both dark and light boards automatically.
+A zero-backend state machine running entirely on **GitHub Issues + GitHub Actions + committed SVGs**. Click any square below and submit the pre-filled Issue to play **X** against **Kabir Bot (O)** — concurrency locks prevent race conditions and both light &amp; dark boards refresh automatically.
 
 <p align="center">
   <picture>
@@ -182,85 +322,10 @@ A zero-backend state machine running entirely on **GitHub Issues + GitHub Action
   </tr>
 </table>
 
----
-
-### Incident Triage
-
-Quick interactive decision scenario — click to inspect the engineering tradeoff behind each choice.
-
-<details>
-  <summary><strong>SCENARIO:</strong> Checkout API p99 latency just spiked 8× right after a deploy. What's your first action?</summary>
-  <br />
-  <details>
-    <summary><strong>Option A:</strong> Roll back the release immediately, then investigate offline</summary>
-    <blockquote>
-      <strong>Tradeoff — Strong First Responder Instinct:</strong> Protects users fastest when the regression correlates tightly with a recent deploy. Caveat: if a schema migration was incompatible, rollback alone won't restore health — always check deploy notes first.
-    </blockquote>
-  </details>
-  <details>
-    <summary><strong>Option B:</strong> Inspect p99 traces, DB query plans, and error rates while keeping the build live</summary>
-    <blockquote>
-      <strong>Tradeoff — High Signal, Higher Risk:</strong> Great when blast radius is limited and you need live evidence (e.g., an unindexed query or lock contention). Pair it with a strict timebox (5–10 min) so user impact never drags on unchecked.
-    </blockquote>
-  </details>
-  <details>
-    <summary><strong>Option C:</strong> Disable the changed code path behind a feature flag and shed non-critical load</summary>
-    <blockquote>
-      <strong>Tradeoff — Best of Both Worlds:</strong> Preserves unaffected releases while isolating the fault immediately. Requires investing in feature flags and graceful degradation <em>before</em> an incident happens.
-    </blockquote>
-  </details>
-</details>
-
----
-
-### Terminal
-
-<details>
-  <summary><code>$ whoami --verbose</code></summary>
-  <br />
-
-```text
-name      Kabir Manchanda
-role      Full-Stack Software Engineer (CS @ TIET)
-focus     TypeScript · API Design · Real-Time Systems · Local-First Tooling
-contact   kabirmanchanda20@gmail.com
-profile   github.com/Kabirmanchanda20
-```
-
-</details>
-
-<details>
-  <summary><code>$ ls -la projects/</code></summary>
-  <br />
-
-```text
-EnvGuard/             Local-first secret & PII redactor (Chrome MV3, v1.2.0, 24/24 tests)
-ucs503p-AgriConnect/  Farm-to-market platform + WebRTC + Gemini AI (421/421 tests)
-CAMPUSGIGS/           Public-first @thapar.edu marketplace (79/79 Vitest tests)
-Donorflow/            NGO geo-matching REST API + Socket.IO alerts
-Kabirmanchanda20/     Self-hosted dark/light SVG profile & GitHub-native state machine
-```
-
-</details>
-
-<details>
-  <summary><code>$ cat principles.md</code></summary>
-  <br />
-
-```text
-1. Correctness and clarity first — clever abstractions come second.
-2. Tests and CI are part of shipping, not a follow-up task.
-3. Prefer local-first, privacy-respecting architectures when feasible.
-4. Design explicit failure modes and clear error messages early.
-5. Keep interfaces calm, fast, and minimal.
-```
-
-</details>
-
 <p align="center">
   <img src="./assets/divider.svg" width="100%" alt="" />
 </p>
 
 <p align="center">
-  <sub>Dark &amp; light adaptive · self-hosted SVGs · zero external trackers</sub>
+  <sub>Dark &amp; light adaptive · native Mermaid diagrams · self-hosted SVGs · zero external trackers</sub>
 </p>
