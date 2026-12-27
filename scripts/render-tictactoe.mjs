@@ -228,7 +228,61 @@ function renderBoard(mode) {
           ? { label: 'DRAW GAME', color: '#F59E0B' }
           : { label: 'LIVE MATCH · YOUR TURN', color: '#14B8A6' };
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="Visitor vs Kabir Bot Tic-Tac-Toe">
+  const rightPanelContent =
+    state.gamesPlayed === 0
+      ? `
+    <text x="24" y="30" class="mono" font-size="10.5" font-weight="700" fill="${t.muted}" letter-spacing="0.8">SERVERLESS GAME ENGINE · GITHUB-NATIVE</text>
+
+    <g transform="translate(24, 48)">
+      <rect width="184" height="72" rx="10" fill="${t.bg}" stroke="${t.xColor}" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="16" y="25" class="mono" font-size="10" font-weight="700" fill="${t.xColor}">01 · CLICK SQUARE</text>
+      <text x="16" y="47" class="sans" font-size="12.5" font-weight="600" fill="${t.title}">Open pre-filled Issue</text>
+      <text x="16" y="62" class="mono" font-size="9.5" fill="${t.muted}">title: [TTT] 1–9</text>
+    </g>
+    <g transform="translate(226, 48)">
+      <rect width="184" height="72" rx="10" fill="${t.bg}" stroke="${t.oColor}" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="16" y="25" class="mono" font-size="10" font-weight="700" fill="${t.oColor}">02 · ACTIONS RUNS</text>
+      <text x="16" y="47" class="sans" font-size="12.5" font-weight="600" fill="${t.title}">Validates &amp; plays bot</text>
+      <text x="16" y="62" class="mono" font-size="9.5" fill="${t.muted}">concurrency-safe commit</text>
+    </g>
+    <g transform="translate(428, 48)">
+      <rect width="184" height="72" rx="10" fill="${t.bg}" stroke="#818CF8" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="16" y="25" class="mono" font-size="10" font-weight="700" fill="#818CF8">03 · SVG UPDATES</text>
+      <text x="16" y="47" class="sans" font-size="12.5" font-weight="600" fill="${t.title}">Renders live board</text>
+      <text x="16" y="62" class="mono" font-size="9.5" fill="${t.muted}">dark &amp; light adaptive</text>
+    </g>
+
+    <rect x="24" y="138" width="588" height="44" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
+    <text x="40" y="165" class="mono" font-size="11.8" fill="${t.text}">&gt; ${escapeXml(state.message.slice(0, 74))}</text>
+
+    <text x="24" y="209" class="mono" font-size="10.5" fill="${t.muted}">Click any square (1–9) below &amp; submit the Issue to make the first move</text>
+    <text x="612" y="209" text-anchor="end" class="mono" font-size="10.5" fill="${t.xColor}">score unlocks after game 1</text>`
+      : `
+    <text x="24" y="30" class="mono" font-size="10.5" font-weight="700" fill="${t.muted}" letter-spacing="0.8">ALL-TIME SCOREBOARD</text>
+
+    <g transform="translate(24, 46)">
+      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.xColor}" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="${t.xColor}">VISITORS (X)</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.visitors}</text>
+    </g>
+    <g transform="translate(226, 46)">
+      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.oColor}" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="${t.oColor}">KABIR BOT (O)</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.bot}</text>
+    </g>
+    <g transform="translate(428, 46)">
+      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="#F59E0B">DRAWS</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.draws}</text>
+    </g>
+
+    <rect x="24" y="138" width="588" height="44" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
+    <text x="40" y="165" class="mono" font-size="11.8" fill="${t.text}">&gt; ${escapeXml(state.message.slice(0, 74))}</text>
+
+    <text x="24" y="209" class="mono" font-size="10.5" fill="${t.muted}">Click square 1–9 below &amp; hit Create · Bot replies automatically</text>
+    <text x="612" y="209" text-anchor="end" class="mono" font-size="10.5" fill="${t.muted}">${state.gamesPlayed} played</text>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="Interactive GitHub-Native Tic-Tac-Toe">
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -249,35 +303,10 @@ function renderBoard(mode) {
   <!-- 3x3 Board -->
   ${cells}
 
-  <!-- Right-side Scoreboard & Commentary -->
+  <!-- Right-side Panel -->
   <g transform="translate(324, 76)">
     <rect width="636" height="232" rx="14" fill="${t.panelBg}" stroke="${t.border}" stroke-width="1.2"/>
-    <text x="24" y="30" class="mono" font-size="10.5" font-weight="700" fill="${t.muted}" letter-spacing="0.8">ALL-TIME SCOREBOARD</text>
-
-    <!-- Stat tiles -->
-    <g transform="translate(24, 46)">
-      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.xColor}" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="${t.xColor}">VISITORS (X)</text>
-      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.visitors}</text>
-    </g>
-    <g transform="translate(226, 46)">
-      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.oColor}" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="${t.oColor}">KABIR BOT (O)</text>
-      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.bot}</text>
-    </g>
-    <g transform="translate(428, 46)">
-      <rect width="184" height="74" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1.2"/>
-      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="#F59E0B">DRAWS</text>
-      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="${t.title}">${state.stats.draws}</text>
-    </g>
-
-    <!-- Status feed -->
-    <rect x="24" y="138" width="588" height="44" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
-    <text x="40" y="165" class="mono" font-size="11.8" fill="${t.text}">&gt; ${escapeXml(state.message.slice(0, 74))}</text>
-
-    <!-- How to play hint -->
-    <text x="24" y="209" class="mono" font-size="10.5" fill="${t.muted}">Click square 1–9 below &amp; hit Create · Bot replies automatically</text>
-    <text x="612" y="209" text-anchor="end" class="mono" font-size="10.5" fill="${t.muted}">${state.gamesPlayed} played</text>
+    ${rightPanelContent}
   </g>
 
   <text x="48" y="333" class="mono" font-size="10.5" fill="${t.muted}">Powered by GitHub Issues + Actions · zero external servers</text>

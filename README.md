@@ -1,15 +1,15 @@
-<!-- Light/Dark Adaptive Hero + Custom Editorial Portrait -->
+<!-- Light/Dark Adaptive Hero + Portrait -->
 <table align="center" width="100%">
   <tr>
     <td width="72%" valign="middle" align="left">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=3" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=3" />
-        <img alt="Kabir Manchanda — Full-Stack Engineer & Curly-Haired Optimist" src="./assets/hero-dark.svg?v=3" width="100%" />
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=4" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=4" />
+        <img alt="Kabir Manchanda — Full-Stack Software Engineer" src="./assets/hero-dark.svg?v=4" width="100%" />
       </picture>
     </td>
     <td width="28%" valign="middle" align="center">
-      <img alt="Kabir Manchanda custom avatar" src="./assets/avatar.png" width="212" />
+      <img alt="Kabir Manchanda portrait" src="./assets/avatar.png" width="212" />
     </td>
   </tr>
 </table>
@@ -17,12 +17,10 @@
 <p align="center">
   <a href="mailto:kabirmanchanda20@gmail.com"><strong>Email</strong></a> &nbsp;·&nbsp;
   <a href="#featured-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
-  <a href="#tic-tac-toe-arena"><strong>Play Tic-Tac-Toe</strong></a> &nbsp;·&nbsp;
-  <a href="#live-dev-mood-arcade"><strong>Mood Arcade</strong></a> &nbsp;·&nbsp;
-  <a href="#signal-board"><strong>Vote</strong></a> &nbsp;·&nbsp;
-  <a href="#guestbook"><strong>Guestbook</strong></a> &nbsp;·&nbsp;
-  <a href="#telemetry"><strong>Telemetry</strong></a> &nbsp;·&nbsp;
-  <a href="#incident-sim"><strong>Incident Sim</strong></a> &nbsp;·&nbsp;
+  <a href="#engineering-stack"><strong>Stack</strong></a> &nbsp;·&nbsp;
+  <a href="#architecture-notes"><strong>Architecture</strong></a> &nbsp;·&nbsp;
+  <a href="#interactive-demo"><strong>Interactive Demo</strong></a> &nbsp;·&nbsp;
+  <a href="#incident-triage"><strong>Incident Sim</strong></a> &nbsp;·&nbsp;
   <a href="#terminal"><strong>Terminal</strong></a>
 </p>
 
@@ -30,27 +28,19 @@
   <img src="./assets/divider.svg" width="100%" alt="" />
 </p>
 
-### Hey, I'm Kabir
+### About
 
-CS @ TIET · Full-stack engineer turning messy problems into software that feels **calm on the surface and stubbornly reliable underneath** — usually while joking through the debugging spiral and promising *this* is the last `console.log`.
+Computer Science student at **TIET** focused on building reliable, well-tested full-stack systems and local-first developer tools. I care about clean API contracts, predictable state, strong automated test coverage, and software that feels effortless to use.
 
-- **Currently shipping:** local-first security tooling ([EnvGuard](https://github.com/Kabirmanchanda20/EnvGuard)) and real-time full-stack web apps with TypeScript, React, Express 5, and Postgres.
-- **Core rule for curls & codebases:** structured chaos works best when you don't force it straight.
-- **Zero fluff:** every chart, game, poll, and guestbook below is **100% GitHub-native** — powered by Issues, Actions, and self-hosted dark/light SVGs.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="Kabir's Engineering Toolkit" src="./assets/stack-dark.svg" width="100%" />
-  </picture>
-</p>
+- **Currently building:** [EnvGuard](https://github.com/Kabirmanchanda20/EnvGuard) — a local-first Chrome extension (MV3) that redacts secrets and PII before they leave the browser for AI chats.
+- **Core focus:** TypeScript end-to-end across React / Next.js frontends, Express / Node.js backends, real-time communication (Socket.IO, WebRTC), and PostgreSQL / MongoDB.
+- **Engineering standard:** explicit validation, CI-enforced tests, zero unnecessary external dependencies.
 
 ---
 
 ### Featured Projects
 
-Every card is clickable — jump straight into the repo, tests, and architecture.
+Every card links directly to its repository, source code, and test suite.
 
 <table align="center" width="100%">
   <tr>
@@ -96,26 +86,80 @@ Every card is clickable — jump straight into the repo, tests, and architecture
 </table>
 
 <p align="center">
-  <a href="https://github.com/Kabirmanchanda20/EnvGuard/releases/latest"><strong>⬇ EnvGuard v1.2.0</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/EnvGuard/releases/latest"><strong>EnvGuard v1.2.0 Release</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://ucs503p-agri-connect-dusky.vercel.app/"><strong>🌐 AgriConnect Live Demo</strong></a>
+  <a href="https://ucs503p-agri-connect-dusky.vercel.app/"><strong>AgriConnect Live Demo</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/CAMPUSGIGS"><strong>🎓 CampusGigs</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/CAMPUSGIGS"><strong>CampusGigs Repo</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Donorflow"><strong>🤝 DonorFlow API</strong></a>
+  <a href="https://github.com/Kabirmanchanda20/Donorflow"><strong>DonorFlow API</strong></a>
 </p>
 
 ---
 
-### Tic-Tac-Toe Arena
+### Engineering Stack
 
-Play **Visitors (X)** vs **Kabir Bot (O)** right inside this README. Click any square below, hit **Create**, and GitHub Actions records your move, plays the bot's reply, updates the scoreboard, and refreshes both light & dark boards.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img alt="Kabir's Engineering Stack" src="./assets/stack-dark.svg" width="100%" />
+  </picture>
+</p>
+
+---
+
+### Architecture Notes
+
+Expand any project for a quick engineering snapshot — design choices, constraints, and verification.
+
+<details>
+  <summary><strong>EnvGuard</strong> — Local-first secret &amp; PII redaction (Chrome MV3 · TypeScript)</summary>
+  <ul>
+    <li><strong>Problem:</strong> Developers routinely paste API keys, connection strings, and client names into LLM tools.</li>
+    <li><strong>Approach:</strong> 100% client-side, reversible redaction engine supporting ChatGPT, Claude, Gemini, Perplexity, and GitHub with zero default network calls.</li>
+    <li><strong>Verification:</strong> Automated CI workflow, 24/24 tests passing, 0 known npm vulnerabilities, shipped as <code>v1.2.0</code>.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><strong>AgriConnect</strong> — Real-time farm-to-market platform (Next.js 16 · Express 5 · Supabase)</summary>
+  <ul>
+    <li><strong>Problem:</strong> Farmers lack direct buyer access, live pricing context, and multilingual advisory tools.</li>
+    <li><strong>Approach:</strong> Full-stack marketplace with live mandi pricing, cited Gemini-backed advisory, WebRTC voice negotiation, crop photo verification, and 13 Indian locales.</li>
+    <li><strong>Verification:</strong> 421/421 automated tests passing with live deployments on Vercel and Render.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><strong>CampusGigs</strong> — Public-first campus marketplace (React 19 · Express 5 · Supabase)</summary>
+  <ul>
+    <li><strong>Problem:</strong> Campus opportunities and workshops are fragmented across ad-hoc chats with no trust layer.</li>
+    <li><strong>Approach:</strong> Browse-first experience gated to <code>@thapar.edu</code> for posting, paired with soft credits, escrow-style flows, and reputation tracking.</li>
+    <li><strong>Verification:</strong> 79/79 Vitest tests passing with MVP-ready full-stack structure.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><strong>DonorFlow</strong> — NGO resource-matching API (Node.js · TypeScript · MongoDB · Socket.IO)</summary>
+  <ul>
+    <li><strong>Problem:</strong> NGOs hold surplus supplies while nearby organizations face urgent shortages without real-time visibility.</li>
+    <li><strong>Approach:</strong> REST API with phone OTP onboarding, admin verification guardrails, geo/category matching, and live Socket.IO notifications.</li>
+    <li><strong>Verification:</strong> CI-verified Express 5 + Mongoose backend built for accountable coordination.</li>
+  </ul>
+</details>
+
+---
+
+### Interactive Demo
+
+A zero-backend state machine running entirely on **GitHub Issues + GitHub Actions + committed SVGs**. Click any square below and submit the pre-filled Issue to play **X** against **Kabir Bot (O)** — the workflow validates your move, computes the bot's reply, prevents race conditions with concurrency locks, and updates both dark and light boards automatically.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/tictactoe-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/tictactoe-light.svg" />
-    <img alt="Interactive Tic-Tac-Toe Arena — Visitors vs Kabir Bot" src="./assets/tictactoe-dark.svg" width="100%" />
+    <img alt="Interactive GitHub-Native Tic-Tac-Toe Arena" src="./assets/tictactoe-dark.svg" width="100%" />
   </picture>
 </p>
 
@@ -140,144 +184,30 @@ Play **Visitors (X)** vs **Kabir Bot (O)** right inside this README. Click any s
 
 ---
 
-### Live Dev Mood Arcade
+### Incident Triage
 
-You control my current vibe. Click any button below to open a pre-filled Issue and hit **Create** — a GitHub Action updates the counter, shifts the **Chaos Meter**, swaps the status quote, and credits your `@handle` right on this card.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/mood-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/mood-light.svg" />
-    <img alt="Live Dev Mood Arcade & Chaos Meter" src="./assets/mood-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+coffee&body=Click+Create+to+send+emergency+caffeine."><strong>☕ Feed Coffee</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+curls&body=Click+Create+to+detangle+Kabir%27s+curls."><strong>🌀 Detangle Curls</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+dns&body=Click+Create+to+officially+blame+DNS."><strong>🐛 Blame DNS</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BMOOD%5D+friday&body=Click+Create+to+push+to+prod+on+a+Friday.+No+regrets."><strong>🚀 Ship on Friday</strong></a>
-</p>
-
----
-
-### Signal Board
-
-Vote on what I should build next — click an option, hit **Create**, and watch the live leader badge move.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/board-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/board-light.svg" />
-    <img alt="Interactive poll: Pick my next weekend experiment" src="./assets/board-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BVOTE%5D+cli&body=Click+Create+to+vote+for+a+Zero-Dep+Developer+CLI+Tool."><strong>① Developer CLI Tool</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BVOTE%5D+realtime&body=Click+Create+to+vote+for+a+Real-Time+Collaborative+Web+App."><strong>② Real-Time Web App</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BVOTE%5D+design-sys&body=Click+Create+to+vote+for+a+Minimal+Open-Source+UI+Kit."><strong>③ Minimal UI Kit</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BVOTE%5D+ai-agent&body=Click+Create+to+vote+for+a+Practical+Local+AI+Workflow."><strong>④ Local AI Workflow</strong></a>
-</p>
-
----
-
-### Guestbook
-
-Leave a note, a dev tip, your worst prod bug story, or unsolicited curl-care advice (max 72 chars). Inputs are sanitized, XML-escaped, and rendered straight into both dark & light SVGs.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/guestbook-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/guestbook-light.svg" />
-    <img alt="Interactive visitor guestbook wall" src="./assets/guestbook-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+HI&body=Hey+Kabir%21+Cool+curls+and+cooler+profile."><strong>👋 Say Hi</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+TIP&body=Replace+this+with+your+best+dev+or+curl+tip."><strong>💡 Drop a Tip</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+KUDOS&body=Replace+this+with+a+quick+note."><strong>✨ Leave Kudos</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/Kabirmanchanda20/Kabirmanchanda20/issues/new?title=%5BSIGN%5D+IDEA&body=Replace+this+with+a+wild+idea+worth+building."><strong>🧪 Pitch an Idea</strong></a>
-</p>
-
----
-
-### Telemetry
-
-Self-hosted GitHub stats refreshed daily via GraphQL + GitHub Actions (including a 16-week velocity chart on the next sync — no flaky third-party stat cards).
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-    <img alt="Self-hosted live engineering telemetry" src="./assets/metrics-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabirmanchanda20/Kabirmanchanda20/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kabirmanchanda20/Kabirmanchanda20/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/Kabirmanchanda20/Kabirmanchanda20/output/github-contribution-grid-snake-dark.svg" width="100%" />
-  </picture>
-</p>
-
----
-
-### Incident Sim
-
-Instant click-to-play branching mini-game — zero Issues required.
+Quick interactive decision scenario — click to inspect the engineering tradeoff behind each choice.
 
 <details>
-  <summary><strong>🚨 START:</strong> It's Friday, 4:59 PM. Prod p99 latency just spiked 10×. Choose your first move.</summary>
+  <summary><strong>SCENARIO:</strong> Checkout API p99 latency just spiked 8× right after a deploy. What's your first action?</summary>
   <br />
   <details>
-    <summary><strong>A.</strong> Immediately revert the last commit without reading logs</summary>
+    <summary><strong>Option A:</strong> Roll back the release immediately, then investigate offline</summary>
     <blockquote>
-      <strong>Outcome — Chaotic Good:</strong> Latency drops in 90 seconds. Nobody knows why. Monday Kabir leaves a passive-aggressive comment on the PR.
-      <br /><em>Rank: <code>Speedrunner</code></em>
+      <strong>Tradeoff — Strong First Responder Instinct:</strong> Protects users fastest when the regression correlates tightly with a recent deploy. Caveat: if a schema migration was incompatible, rollback alone won't restore health — always check deploy notes first.
     </blockquote>
   </details>
   <details>
-    <summary><strong>B.</strong> Check metrics, diff the recent deploy, and inspect DB queries</summary>
+    <summary><strong>Option B:</strong> Inspect p99 traces, DB query plans, and error rates while keeping the build live</summary>
     <blockquote>
-      <strong>Outcome — Staff Engineer Energy:</strong> Found an unindexed query hiding behind a 3-line refactor. Hotfix shipped, postmortem drafted, curls still immaculate.
-      <br /><em>Rank: <code>Calm Under Fire</code></em>
+      <strong>Tradeoff — High Signal, Higher Risk:</strong> Great when blast radius is limited and you need live evidence (e.g., an unindexed query or lock contention). Pair it with a strict timebox (5–10 min) so user impact never drags on unchecked.
     </blockquote>
   </details>
   <details>
-    <summary><strong>C.</strong> Blame DNS and close the laptop</summary>
+    <summary><strong>Option C:</strong> Disable the changed code path behind a feature flag and shed non-critical load</summary>
     <blockquote>
-      <strong>Outcome — Legendary Gamble:</strong> Wait… it actually <em>was</em> a stale DNS record. You learned nothing, yet somehow became a myth on Slack.
-      <br /><em>Rank: <code>Prophet of Packet Loss</code></em>
+      <strong>Tradeoff — Best of Both Worlds:</strong> Preserves unaffected releases while isolating the fault immediately. Requires investing in feature flags and graceful degradation <em>before</em> an incident happens.
     </blockquote>
-  </details>
-</details>
-
-<details>
-  <summary><strong>🧠 BONUS QUIZ:</strong> Debug Kabir's Brain (3 rapid-fire questions)</summary>
-  <br />
-  <details>
-    <summary><strong>1.</strong> What's harder to untangle: a 200-char legacy regex or curly hair after rain?</summary>
-    <blockquote>Trick question. Both require patience, moisture, and swearing you'll "refactor it properly next time."</blockquote>
-  </details>
-  <details>
-    <summary><strong>2.</strong> Pick the scarier button: <code>Deploy Friday 4:59 PM</code> or <code>git push --force origin main</code>?</summary>
-    <blockquote>Yes. Wait — why are you even hovering over either one? Step away from the keyboard and drink some water.</blockquote>
-  </details>
-  <details>
-    <summary><strong>3.</strong> Why are there zero <code>img.shields.io</code> badges on this profile?</summary>
-    <blockquote>Because self-hosted dark/light SVGs load faster, match the design system, and never break when a random badge server naps.</blockquote>
   </details>
 </details>
 
@@ -286,70 +216,43 @@ Instant click-to-play branching mini-game — zero Issues required.
 ### Terminal
 
 <details>
-  <summary><code>$ man kabir</code> <sub>(unofficial docs)</sub></summary>
+  <summary><code>$ whoami --verbose</code></summary>
   <br />
 
 ```text
-KABIR(1)                     User Commands                     KABIR(1)
-
-NAME
-    kabir — full-stack engineer, CS @ TIET, debugger, curl maintainer
-
-SYNOPSIS
-    kabir [--coffee] [--no-humidity] [--ship-clean] [--blame-dns]
-
-DESCRIPTION
-    Turns caffeine and questionable jokes into clean TypeScript, fast
-    interfaces, and reliable backend systems. Known to talk to ducks,
-    lint furiously, and guard the merge button on Fridays.
-
-ARCHITECTURE OF THIS README
-    ├── assets/avatar.png                    Custom illustrated portrait
-    ├── assets/hero-{dark,light}.svg         Shimmering header + blinking cursor
-    ├── assets/stack-{dark,light}.svg        Bento engineering toolkit card
-    ├── assets/project-*-{dark,light}.svg    Clickable featured project cards
-    ├── assets/tictactoe-{dark,light}.svg    Visitor vs Kabir Bot arena
-    ├── assets/mood-{dark,light}.svg         Live Mood Arcade & Chaos Meter
-    ├── assets/board-{dark,light}.svg        Issue-driven community poll
-    ├── assets/guestbook-{dark,light}.svg    Sanitized 2x3 visitor wall
-    ├── assets/metrics-{dark,light}.svg      Daily GraphQL telemetry + velocity
-    └── branch:output                        Daily snake (keeps main clean)
-
-EXIT STATUS
-    0   Shipped cleanly
-    1   Missing semicolon (it was definitely DNS)
-    42  Humidity exceeded maximum curl tolerance
-
-AUTHOR
-    Written with clean commits and zero flat irons.
+name      Kabir Manchanda
+role      Full-Stack Software Engineer (CS @ TIET)
+focus     TypeScript · API Design · Real-Time Systems · Local-First Tooling
+contact   kabirmanchanda20@gmail.com
+profile   github.com/Kabirmanchanda20
 ```
 
 </details>
 
 <details>
-  <summary><code>$ ls -la projects/</code> <sub>(quick index)</sub></summary>
+  <summary><code>$ ls -la projects/</code></summary>
   <br />
 
 ```text
-drwxr-xr-x  EnvGuard/             100% local secret & PII redactor (Chrome MV3, v1.2.0)
-drwxr-xr-x  ucs503p-AgriConnect/  Farm-to-market platform + WebRTC + Gemini AI (421 tests)
-drwxr-xr-x  CAMPUSGIGS/           Public-first @thapar.edu marketplace (79 tests)
-drwxr-xr-x  Donorflow/            NGO geo-matching REST API + Socket.IO alerts
-drwxr-xr-x  Kabirmanchanda20/     This interactive GitHub-native profile repo
+EnvGuard/             Local-first secret & PII redactor (Chrome MV3, v1.2.0, 24/24 tests)
+ucs503p-AgriConnect/  Farm-to-market platform + WebRTC + Gemini AI (421/421 tests)
+CAMPUSGIGS/           Public-first @thapar.edu marketplace (79/79 Vitest tests)
+Donorflow/            NGO geo-matching REST API + Socket.IO alerts
+Kabirmanchanda20/     Self-hosted dark/light SVG profile & GitHub-native state machine
 ```
 
 </details>
 
 <details>
-  <summary><code>$ cat philosophy.md</code> <sub>(how I build)</sub></summary>
+  <summary><code>$ cat principles.md</code></summary>
   <br />
 
 ```text
-1. Make it work cleanly before making it clever.
-2. Tests aren't optional — regressions ruin good weekends.
-3. Local-first & privacy-respecting beats flashy SaaS magic.
-4. Good error messages save more hours than clever abstractions.
-5. Never straighten curly hair or commit secrets to Git.
+1. Correctness and clarity first — clever abstractions come second.
+2. Tests and CI are part of shipping, not a follow-up task.
+3. Prefer local-first, privacy-respecting architectures when feasible.
+4. Design explicit failure modes and clear error messages early.
+5. Keep interfaces calm, fast, and minimal.
 ```
 
 </details>
@@ -359,5 +262,5 @@ drwxr-xr-x  Kabirmanchanda20/     This interactive GitHub-native profile repo
 </p>
 
 <p align="center">
-  <sub>Light &amp; dark adaptive · self-hosted SVGs · zero external trackers · 100% curly-approved</sub>
+  <sub>Dark &amp; light adaptive · self-hosted SVGs · zero external trackers</sub>
 </p>

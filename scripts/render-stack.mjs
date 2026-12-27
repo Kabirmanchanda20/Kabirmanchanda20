@@ -34,11 +34,6 @@ const GROUPS = [
     accent: '#818CF8',
     items: ['PostgreSQL', 'Supabase', 'MongoDB', 'Docker', 'GitHub Actions', 'Vitest'],
   },
-  {
-    key: 'HAIR STACK',
-    accent: '#F59E0B',
-    items: ['Leave-in Conditioner', 'Diffuser', 'Zero Flat Irons', 'Humidity Prayers'],
-  },
 ];
 
 const THEMES = {
@@ -96,18 +91,18 @@ function renderStack(mode) {
   </g>`;
   }).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="Kabir's Engineering Toolkit">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 282" width="1000" height="282" role="img" aria-label="Kabir's Engineering Stack">
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
     </style>
   </defs>
-  <rect width="1000" height="330" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect width="1000" height="282" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="1.5"/>
   <circle cx="44" cy="40" r="4.5" fill="#14B8A6"/>
-  <text x="58" y="46" class="sans" font-size="20" font-weight="700" fill="${t.title}">Engineering Toolkit</text>
-  <rect x="794" y="24" width="170" height="26" rx="13" fill="${t.badgeBg}"/>
-  <text x="879" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="${t.badgeText}">FULL-STACK · SHIPPED</text>
+  <text x="58" y="46" class="sans" font-size="20" font-weight="700" fill="${t.title}">Engineering Stack</text>
+  <rect x="782" y="24" width="182" height="26" rx="13" fill="${t.badgeBg}"/>
+  <text x="873" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="${t.badgeText}">PRODUCTION · SHIPPED</text>
   ${rows}
 </svg>
 `;
