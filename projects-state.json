@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-12-27",
+  "projects": [
+    {
+      "id": "envguard",
+      "name": "EnvGuard",
+      "tagline": "100% local, reversible secret & PII redactor for AI chats",
+      "detail": "Stops API keys, DB URLs & client names from leaking into ChatGPT, Claude, Gemini, Perplexity & GitHub.",
+      "repo": "Kabirmanchanda20/EnvGuard",
+      "url": "https://github.com/Kabirmanchanda20/EnvGuard",
+      "extraLabel": "Release v1.2.0",
+      "extraUrl": "https://github.com/Kabirmanchanda20/EnvGuard/releases/latest",
+      "badge": "v1.2.0 · MV3",
+      "metric": "24/24 tests · 0 network calls",
+      "stack": ["TypeScript", "Chrome MV3", "Local-First"],
+      "accent": "#10B981",
+      "stars": 0,
+      "pushedAt": "2026-12-22"
+    },
+    {
+      "id": "agriconnect",
+      "name": "AgriConnect",
+      "tagline": "Smart farm-to-market marketplace & live mandi platform",
+      "detail": "Direct buyer access, cited Kisan advice, WebRTC voice negotiation & multimodal crop photo verification.",
+      "repo": "Kabirmanchanda20/ucs503p-AgriConnect",
+      "url": "https://github.com/Kabirmanchanda20/ucs503p-AgriConnect",
+      "extraLabel": "Live Demo",
+      "extraUrl": "https://ucs503p-agri-connect-dusky.vercel.app/",
+      "badge": "LIVE · 13 LOCALES",
+      "metric": "421/421 tests · Gemini AI",
+      "stack": ["Next.js 16", "Express 5", "Supabase"],
+      "accent": "#14B8A6",
+      "stars": 0,
+      "pushedAt": "2026-11-29"
+    },
+    {
+      "id": "campusgigs",
+      "name": "CampusGigs",
+      "tagline": "Public-first campus marketplace for gigs & workshops",
+      "detail": "Verified @thapar.edu platform to post work, host workshops, earn soft credits & escrow-backed reputation.",
+      "repo": "Kabirmanchanda20/CAMPUSGIGS",
+      "url": "https://github.com/Kabirmanchanda20/CAMPUSGIGS",
+      "extraLabel": "View Repo",
+      "extraUrl": "https://github.com/Kabirmanchanda20/CAMPUSGIGS",
+      "badge": "MVP READY",
+      "metric": "79/79 Vitest · Soft Credits",
+      "stack": ["React 19", "Express 5", "Tailwind 4"],
+      "accent": "#38BDF8",
+      "stars": 0,
+      "pushedAt": "2026-11-25"
+    },
+    {
+      "id": "donorflow",
+      "name": "DonorFlow",
+      "tagline": "NGO resource-sharing & real-time matching platform API",
+      "detail": "Connects verified organizations with surplus supplies via geo matching, OTP auth & Socket.IO alerts.",
+      "repo": "Kabirmanchanda20/Donorflow",
+      "url": "https://github.com/Kabirmanchanda20/Donorflow",
+      "extraLabel": "View Repo",
+      "extraUrl": "https://github.com/Kabirmanchanda20/Donorflow",
+      "badge": "REST + SOCKET.IO",
+      "metric": "OTP auth · Geo-matching",
+      "stack": ["Node.js", "TypeScript", "MongoDB"],
+      "accent": "#818CF8",
+      "stars": 0,
+      "pushedAt": "2026-08-16"
+    }
+  ]
+}

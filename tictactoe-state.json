@@ -1,0 +1,16 @@
+{
+  "board": ["", "", "", "", "", "", "", "", ""],
+  "status": "playing",
+  "winner": null,
+  "winLine": null,
+  "lastPlayer": null,
+  "lastMove": null,
+  "gamesPlayed": 0,
+  "stats": {
+    "visitors": 0,
+    "bot": 0,
+    "draws": 0
+  },
+  "message": "Your move! Click any open square below to play as X against Kabir Bot (O).",
+  "updatedAt": "2026-12-27"
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="Visitor vs Kabir Bot Tic-Tac-Toe">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .pulse { animation: pulse 2s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect width="1000" height="350" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="48" cy="40" r="4.5" fill="#14B8A6" class="pulse"/>
+  <text x="62" y="46" class="sans" font-size="21" font-weight="700" fill="#0F172A">Tic-Tac-Toe Arena</text>
+  <text x="278" y="45" class="mono" font-size="11.5" fill="#64748B">Visitors (X) vs Kabir Bot (O)</text>
+  <rect x="760" y="24" width="200" height="28" rx="14" fill="#ECFDF5"/>
+  <text x="860" y="42" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#14B8A6">LIVE MATCH · YOUR TURN</text>
+
+  <!-- 3x3 Board -->
+  
+  <g transform="translate(48, 76)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">1</text>
+  </g>
+
+  <g transform="translate(128, 76)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">2</text>
+  </g>
+
+  <g transform="translate(208, 76)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">3</text>
+  </g>
+
+  <g transform="translate(48, 156)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">4</text>
+  </g>
+
+  <g transform="translate(128, 156)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">5</text>
+  </g>
+
+  <g transform="translate(208, 156)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">6</text>
+  </g>
+
+  <g transform="translate(48, 236)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">7</text>
+  </g>
+
+  <g transform="translate(128, 236)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">8</text>
+  </g>
+
+  <g transform="translate(208, 236)">
+    <rect width="72" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+    <text x="36" y="41" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">9</text>
+  </g>
+
+  <!-- Right-side Scoreboard & Commentary -->
+  <g transform="translate(324, 76)">
+    <rect width="636" height="232" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="24" y="30" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="0.8">ALL-TIME SCOREBOARD</text>
+
+    <!-- Stat tiles -->
+    <g transform="translate(24, 46)">
+      <rect width="184" height="74" rx="10" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="#059669">VISITORS (X)</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="#0F172A">0</text>
+    </g>
+    <g transform="translate(226, 46)">
+      <rect width="184" height="74" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="#0284C7">KABIR BOT (O)</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="#0F172A">0</text>
+    </g>
+    <g transform="translate(428, 46)">
+      <rect width="184" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <text x="16" y="23" class="mono" font-size="10" font-weight="700" fill="#F59E0B">DRAWS</text>
+      <text x="16" y="57" class="sans" font-size="30" font-weight="700" fill="#0F172A">0</text>
+    </g>
+
+    <!-- Status feed -->
+    <rect x="24" y="138" width="588" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="40" y="165" class="mono" font-size="11.8" fill="#334155">&gt; Your move! Click any open square below to play as X against Kabir Bot (O).</text>
+
+    <!-- How to play hint -->
+    <text x="24" y="209" class="mono" font-size="10.5" fill="#64748B">Click square 1–9 below &amp; hit Create · Bot replies automatically</text>
+    <text x="612" y="209" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">0 played</text>
+  </g>
+
+  <text x="48" y="333" class="mono" font-size="10.5" fill="#64748B">Powered by GitHub Issues + Actions · zero external servers</text>
+  <text x="960" y="333" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">updated 2026-12-27</text>
+</svg>

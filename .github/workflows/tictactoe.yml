@@ -1,0 +1,90 @@
+name: Tic-Tac-Toe Arena
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      move:
+        description: 'Move (1-9 or reset)'
+        required: true
+        default: 'reset'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tictactoe-arena
+  cancel-in-progress: false
+
+jobs:
+  play-move:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[TTT] ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Apply move & regenerate board SVGs
+        id: game
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          DISPATCH_MOVE: ${{ github.event.inputs.move }}
+          TTT_USER: ${{ github.event.issue.user.login || github.actor }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MOVE="$DISPATCH_MOVE"
+          else
+            MOVE="${ISSUE_TITLE#\[TTT\] }"
+          fi
+          MOVE="$(echo "$MOVE" | tr '[:upper:]' '[:lower:]' | xargs)"
+          case "$MOVE" in
+            1|2|3|4|5|6|7|8|9|reset)
+              echo "move=$MOVE" >> "$GITHUB_OUTPUT"
+              TTT_MOVE="$MOVE" TTT_USER="$TTT_USER" node scripts/render-tictactoe.mjs
+              ;;
+            *)
+              echo "Unsupported Tic-Tac-Toe move: $MOVE"
+              exit 1
+              ;;
+          esac
+
+      - name: Commit updated board
+        env:
+          TTT_MOVE: ${{ steps.game.outputs.move }}
+          TTT_USER: ${{ github.event.issue.user.login || github.actor }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tictactoe-state.json assets/tictactoe-dark.svg assets/tictactoe-light.svg
+          git diff --cached --quiet || (git commit -m "chore(ttt): @${TTT_USER} played ${TTT_MOVE}" && git pull --rebase origin main && git push)
+
+      - name: Reply & close issue
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        env:
+          TTT_MOVE: ${{ steps.game.outputs.move }}
+        with:
+          script: |
+            const fs = require('fs');
+            const state = JSON.parse(fs.readFileSync('tictactoe-state.json', 'utf8'));
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Move \`${process.env.TTT_MOVE}\` recorded, @${context.payload.issue.user.login}! **${state.message}**\n\nCheck the live board back on my profile.`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });
