@@ -1,7 +1,7 @@
 {
   "username": "Kabirmanchanda20",
-  "updatedAt": "2026-12-27",
-  "commitsThisYear": 59,
+  "updatedAt": "2026-12-28",
+  "commitsThisYear": 60,
   "prsOpened": 7,
   "issuesClosed": 0,
   "activeDays": 20,
@@ -70,18 +70,18 @@
     },
     {
       "week": "12-27",
-      "count": 2
+      "count": 3
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "pct": 85,
+      "pct": 81,
       "color": "#3178C6"
     },
     {
       "name": "JavaScript",
-      "pct": 10,
+      "pct": 14,
       "color": "#F59E0B"
     },
     {
